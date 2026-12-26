@@ -1,5 +1,7 @@
 # Sunscar for Windows x64
 
+**Direct download (Windows x64):** [Sunscar-Windows-x64.zip](https://github.com/Vishalofficail5/Sunscar/releases/latest/download/Sunscar-Windows-x64.zip)
+
 Extract the entire ZIP into a writable folder. Keep Sunscar.exe and Sunscar.pck
 together. Double-click Sunscar.exe and choose Start. No installation is needed.
 Use Windows x64 with OpenGL 3.3 support. The default window is 1280 by 720.
