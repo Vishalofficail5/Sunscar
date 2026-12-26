@@ -95,7 +95,10 @@ func threats() -> void:
 			h.step({})
 		else:
 			wait_ticks(h,3)
-		var damage: int = {"front":5,"flank":19,"pierce":67}[attack]
+		var light_dmg: int = int(h.spear.moves[0].damage)
+		var heavy_dmg: int = int(h.spear.heavy.damage)
+		var front_dmg: int = maxi(1, roundi(float(light_dmg) * float(h.enemy.cfg.armor.fraction)))
+		var damage: int = {"front": front_dmg, "flank": light_dmg, "pierce": heavy_dmg}[attack]
 		check(h.enemy.hp == 385-damage,"Stonehorn armor "+attack)
 
 func terrain() -> void:

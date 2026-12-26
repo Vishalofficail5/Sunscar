@@ -171,7 +171,8 @@ func crowd() -> void:
 	h.begin("spin",19,Vector2.RIGHT)
 	h.age = int(h.spear.spin.windup)
 	h.attack_tick(false)
-	check(h.foes[0].hp == 191 and h.foes[1].hp == 73 and h.foes[2].hp == 88,"spin affects both sides inside radius")
+	var spin_dmg: int = int(h.spear.spin.damage)
+	check(h.foes[0].hp == 206 - spin_dmg and h.foes[1].hp == 88 - spin_dmg and h.foes[2].hp == 88,"spin affects both sides inside radius")
 	check(h.enemy == h.foes[0],"area attack preserves selected target")
 	h = make(0)
 	h.foes[1].pos = h.pos+Vector2.RIGHT*72

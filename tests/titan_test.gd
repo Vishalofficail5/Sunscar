@@ -155,6 +155,58 @@ func branches() -> void:
 		else:
 			check(e.mode=="recover" and e.hp==hp-94 and rod.returned==1,"partial chain gives no stun")
 
+func scripted() -> Array:
+	var h := fresh()
+	var e := h.enemy
+	var b := e.apex
+	var trace := []
+	var seen := {}
+	var releases := {}
+	for i in 12000:
+		var dir := h.pos.direction_to(e.pos)
+		var dist := h.pos.distance_to(e.pos)
+		var rod_on: bool = b.rod != null and b.rod.active
+		var move := dir if dist > 148 else Vector2.ZERO
+		if ((h.pos-h.center)/h.bounds).length() > b.radius-0.08:
+			move = h.pos.direction_to(h.center)
+		if rod_on:
+			move = h.pos.direction_to(b.rod.point) if not b.rod.inside(h.pos) else Vector2.ZERO
+		var guard := false
+		var dodge := false
+		var attack: Dictionary = e.cfg.attack
+		if h.terrain:
+			for st in h.terrain.strikes:
+				if h.pos.distance_to(st.pos) <= float(st.radius) + 12.0:
+					move = st.pos.direction_to(h.pos)
+					if move.is_zero_approx():
+						move = Vector2.UP
+					if int(st.at) - h.ticks <= 6:
+						dodge = true
+					break
+		if e.mode == "windup" and e.left <= 4:
+			if rod_on:
+				dodge = dodge or not b.rod.inside(h.pos)
+			else:
+				dodge = dodge or attack.kind == "flare"
+				guard = not dodge and attack.kind != "pounce"
+		if e.mode == "leap" and e.left <= 4:
+			guard = true
+		if e.mode == "rush" and dist < 140:
+			guard = true
+		var swing := (h.can_counter() or (dist <= 230 and h.action == "idle")) and e.mode != "transition" and not rod_on and not dodge
+		h.advance({"aim":dir,"move":move,"attack":swing,"held":h.action == "spear" and h.age < 27 and not rod_on and not dodge,
+			"spin":guard,"dodge":dodge,"execute":h.advanced.can_execute(h),"fury":true})
+		seen[b.phase] = true
+		if h.markers.has("release"):
+			releases[b.phase] = true
+		if i%10 == 0:
+			trace.append([e.hp,h.hp,h.pos,e.pos,e.mode,b.phase,e.poise])
+		if h.result:
+			break
+	print("Run ",h.result," hp ",h.hp," boss ",e.hp," phases ",seen.size()," ticks ",h.ticks," fossils ",b.fossils," attacks ",releases.keys())
+	trace.append([h.result,seen.size(),h.ticks,b.fossils])
+	return trace
+
 func _initialize() -> void:
 	data = read("hunt")
 	data.enemy = read("skybreaker_titan")
