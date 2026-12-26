@@ -46,18 +46,13 @@ func run() -> void:
 	assert(h.materials == 3 and not h.result)
 	h.hp = 30
 	h.step({"heal":true})
-	for i in 46:
-		h.step({})
-	assert(h.hp == 30 and h.materials == 2)
-	h.step({})
-	assert(h.hp == 30 + roundi(h.player.health * 0.35) and h.materials == 2)
+	assert(h.hp == 30 + roundi(h.player.health * 0.35) and h.materials == 2 and not h.healing)
 	var healed_once: int = h.hp
 	h.step({"heal":true})
+	assert(h.hp == healed_once + roundi(h.player.health * 0.35) and h.materials == 1 and not h.healing)
+	var healed_twice: int = h.hp
 	h.receive(10,Vector2.RIGHT,false)
-	assert(h.hp == healed_once - 10 and h.healing)
-	for i in 47:
-		h.step({})
-	assert(h.hp == healed_once - 10 + roundi(h.player.health * 0.35) and h.materials == 1)
+	assert(h.hp == healed_twice - 10)
 	h.hp = 35
 	h.pos = h.Stages.position(p,p.falls)
 	h.step({})

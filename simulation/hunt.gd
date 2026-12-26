@@ -187,10 +187,14 @@ func step(input: Dictionary) -> void:
 		aim = facing.normalized()
 	if powers:
 		powers.tick(self)
-	if input.get("heal",false) and materials and hp < player.health and not healing and action == "idle":
+	if input.get("heal",false) and materials and hp < player.health and not healing:
 		materials -= 1
-		healing = int(data.heal.ticks)
-		commands.clear()
+		var heal_ticks: int = maxi(0, int(data.heal.ticks))
+		if heal_ticks == 0:
+			restore(data.heal.fraction)
+		else:
+			healing = heal_ticks
+			commands.clear()
 	if healing:
 		input = {}
 		move = Vector2.ZERO
