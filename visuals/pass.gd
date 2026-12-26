@@ -119,7 +119,13 @@ func ground(c) -> void:
 		c.draw_arc(Vector2.ZERO,56+sin(c.air.t*3.5)*4,0,TAU,36,Color("60ffd0") if h.saved else LIGHT,2.5,true)
 		c.draw_set_transform(Vector2.ZERO)
 		c.draw_texture_rect(shrine_tex,Rect2(shrine.x-sw*0.5,shrine.y-sh*0.92,sw,sh),false,Color("b9fff0") if h.saved else Color.WHITE)
-		label(c,shrine-Vector2(0,sh+6),"SAVED · HP FULL" if h.saved else "SHRINE · HEAL")
+		var near_shrine: bool = h.pos.distance_to(Route.position(p,p.shrine)) <= float(h.data.get("shrine_radius",p.touch))
+		var shrine_text: String
+		if near_shrine:
+			shrine_text = "SAVED · [E] FORGE WEAPONS" if h.saved else "SHRINE · HEAL & [E] FORGE"
+		else:
+			shrine_text = "SAVED · HP FULL" if h.saved else "SHRINE · HEAL & FORGE"
+		label(c,shrine-Vector2(0,sh+6),shrine_text)
 	var gate_tex: Texture2D = c.art.get("boss_gate")
 	if gate_tex:
 		var gw := 288.0

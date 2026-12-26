@@ -35,7 +35,11 @@ var saved := false
 var wet := false
 
 func restore(fraction: float) -> void:
+	var before := hp
 	hp = mini(int(player.health),hp+roundi(player.health*fraction))
+	var healed := hp - before
+	if healed > 0:
+		emit_dmg(pos,healed,"heal","")
 
 var result := ""
 var action := "idle"
@@ -62,7 +66,12 @@ var credit := 0.0
 var pending := {}
 var commands := preload("res://simulation/commands.gd").new()
 var markers := {}
+var damage_events: Array[Dictionary] = []
+var weapon_damage_mult := 1.0
 var training := false
+const DEFAULT_MAX_HP_CAP: int = 300
+const DEFAULT_TEETH_MULT_PER_LEVEL: float = 0.15
+const HEAVY_WEIGHT_THRESHOLD: float = 0.7
 const Advanced = preload("res://simulation/advanced.gd")
 var advanced: Advanced
 const Kit = preload("res://simulation/kit.gd")
@@ -72,6 +81,11 @@ var kit: Kit
 func mark(tag: String, payload: Variant = true) -> void:
 	markers[tag] = payload
 
+func emit_dmg(world_pos: Vector2, amount: int, kind: String, label: String = "") -> void:
+	if amount <= 0:
+		return
+	damage_events.append({"pos":world_pos,"amount":amount,"kind":kind,"label":label})
+
 func pair(values: Array) -> Vector2:
 	return Vector2(values[0], values[1])
 
@@ -79,8 +93,15 @@ func _init(config: Dictionary, hunt_seed: int, weapon := {}, style := {}) -> voi
 	data = config
 	advanced = Advanced.new(data.advanced)
 	advanced.fury = int(data.get("start_fury",0))
-	player = data.hunter
+	player = data.hunter.duplicate()
+	if data.has("bonus_hp"):
+		player.health = mini(int(data.get("max_hp_cap",DEFAULT_MAX_HP_CAP)),int(player.health)+int(data.bonus_hp))
 	kit = Kit.new(weapon,style)
+	var levels: Variant = data.get("weapon_levels",{})
+	if levels is Dictionary:
+		var wid: String = str(kit.weapon.get("id","spear"))
+		var lv: int = maxi(0,int((levels as Dictionary).get(wid,0)))
+		weapon_damage_mult = 1.0 + float(lv)*float(data.get("teeth_mult_per_level",DEFAULT_TEETH_MULT_PER_LEVEL))
 	spear = weapon.get("timing",data.spear)
 	center = pair(data.arena.center)
 	bounds = pair(data.arena.bounds)
@@ -146,6 +167,7 @@ func step(input: Dictionary) -> void:
 	if result != "":
 		return
 	markers.clear()
+	damage_events.clear()
 	ticks += 1
 	age += 1
 	dodge_cd = maxi(0, dodge_cd - 1)
@@ -338,6 +360,8 @@ func strike(damage: int, direction: Vector2, push: float, weight: float, label: 
 		push *= enemy.cfg.push_scale
 	if label != "Execution":
 		damage += int(data.get("bonus_damage",0))
+		if weapon_damage_mult != 1.0:
+			damage = roundi(float(damage)*weapon_damage_mult)
 		if powers:
 			damage = powers.damage(self,damage,label)
 		if data.has("debt"):
@@ -356,9 +380,12 @@ func strike(damage: int, direction: Vector2, push: float, weight: float, label: 
 	enemy.wall_ready = not data.has("path") and push >= data.advanced.wall.min_push
 	if enemy.mode in ["pinned","carrying"]:
 		push = 0
-	mark("impact",{"point":enemy.pos,"direction":direction,"weight":weight})
 	if data.has("path"):
 		damage = clampi(damage,int(data.path.min_damage),int(data.path.max_damage))
+	var is_heavy: bool = weight >= HEAVY_WEIGHT_THRESHOLD
+	mark("impact",{"point":enemy.pos,"direction":direction,"weight":weight,"damage":damage,"label":label,"heavy":is_heavy})
+	var dmg_kind := "counter" if (action == "counter" or move_name == "Execution") else ("guard" if markers.has("armor") else ("heavy" if is_heavy else "hit"))
+	emit_dmg(enemy.pos,damage,dmg_kind,label)
 	dealt += mini(enemy.hp,damage)
 	enemy.hp = maxi(1 if training else 0, enemy.hp - damage)
 	if powers:
@@ -366,9 +393,9 @@ func strike(damage: int, direction: Vector2, push: float, weight: float, label: 
 	if terrain:
 		terrain.conduct(self,enemy)
 	if boons:
-		var is_heavy: bool = move_name == str(spear.heavy.get("name",""))
+		var is_heavy_move: bool = move_name == str(spear.heavy.get("name",""))
 		var is_counter: bool = action == "counter" or move_name == "Execution"
-		boons.on_player_hit(self,enemy,last_move,is_heavy,is_counter)
+		boons.on_player_hit(self,enemy,last_move,is_heavy_move,is_counter)
 	advanced.drain(self,strain)
 	enemy.flash = int(data.feel.flash_ticks)
 	enemy.push = direction * push * (1.0 - float(data.feel.knock_decay))
@@ -427,6 +454,7 @@ func receive(damage: int, direction: Vector2, ranged: bool, hazard := false, pie
 	commands.clear()
 	taken += mini(hp,damage)
 	hp = maxi(1 if training else 0, hp - damage)
+	emit_dmg(pos,damage,"player_hit","")
 	grace = int(player.grace_ticks)
 	chain = 0
 	combo = 0

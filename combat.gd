@@ -9,6 +9,7 @@ var camp := preload("res://camp_flow.gd").new()
 var config: Dictionary
 var equipment
 var loadout := preload("res://ui/loadout.gd").new()
+var shrine_forge := preload("res://ui/shrine_forge.gd").new()
 var roster: Array = []
 var choice := 0
 var memory := preload("res://simulation/boss_memory.gd").new()
@@ -48,11 +49,15 @@ func _ready() -> void:
 			return
 		resources[item.id] = asset
 	$Oasis.setup(resources, config.arena, visual,config.advanced.pit.radius)
+	events.on_damage_number.connect($Oasis.damage_popups.spawn)
 	$Sound.setup(resources, visual.get("audio_jitter",{}))
 	install_actions()
 	$HUD.setup(config,resources,visual)
 	equipment = preload("res://equipment.gd").new("user://sunscar_styles.cfg" if get_tree().current_scene == self else "")
 	loadout.build($HUD.layer,equipment,resources)
+	shrine_forge.build($HUD.layer)
+	shrine_forge.upgraded.connect(_on_shrine_upgraded)
+	shrine_forge.closed.connect(_on_shrine_closed)
 	var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json"))
 	world.events = JSON.parse_string(FileAccess.get_file_as_string("res://data/events.json"))
 	world.relics.fang = world.events.legend
@@ -128,6 +133,7 @@ func enable_stages() -> void:
 	var live := get_tree().current_scene==self and not "--smoke" in OS.get_cmdline_user_args() and not "--capture" in OS.get_cmdline_user_args()
 	if live:
 		stages.bind_save("user://sunscar_route.json")
+	loadout.bind_progression(stages, config.spear)
 	if not roster.has(chart.route.cfg.hidden):
 		roster.append(chart.route.cfg.hidden)
 	var cover = $HUD.cover
@@ -156,6 +162,19 @@ func install_actions() -> void:
 func open_loadout() -> void:
 	$HUD.cover.hide()
 	loadout.open()
+
+func _on_shrine_upgraded(_weapon_id: String) -> void:
+	if not stages or not hunt:
+		return
+	hunt.data.teeth = stages.teeth
+	hunt.data.weapon_levels = stages.weapon_levels.duplicate()
+	hunt.weapon_damage_mult = stages.weapon_damage_mult(str(hunt.kit.weapon.get("id", "spear")))
+	$HUD.teeth_count = stages.teeth
+	$Sound.play_cue("rise")
+
+func _on_shrine_closed() -> void:
+	shrine_forge.hide()
+	pressed.clear()
 
 func close_loadout() -> void:
 	loadout.hide()
@@ -250,6 +269,8 @@ func home() -> void:
 	$Sound.scene("menu")
 	campaign.rush = -1
 	$Oasis.ghost = Vector2.ZERO
+	if shrine_forge.visible:
+		shrine_forge.hide()
 	travelling = false
 	chart.hide()
 	practice = -1
@@ -333,6 +354,19 @@ func new_hunt(room := {}) -> void:
 		hunt.materials = stages.stock if stages.on_path else maxi(stages.stock,int(stages.cfg.heal.get("boss_min",0)))
 		if stages.life:
 			hunt.hp = stages.life
+		$HUD.teeth_count = stages.teeth
+		$HUD.max_hp_cap = int(stages.cfg.progression.max_hp)
+		$HUD.forge_cost = int(stages.cfg.progression.teeth.cost)
+		if selected.has("path") and (stages.last_hp_gain > 0 or stages.last_teeth_drop > 0):
+			var parts := PackedStringArray()
+			if stages.last_hp_gain > 0:
+				parts.append("+%d MAX HP" % stages.last_hp_gain)
+			if stages.last_teeth_drop > 0:
+				parts.append("+%d DINOSAUR TEETH" % stages.last_teeth_drop)
+			$HUD.reward_banner_text = "   ·   ".join(parts)
+			$HUD.reward_banner_ticks = 270
+			stages.last_hp_gain = 0
+			stages.last_teeth_drop = 0
 	if not menu and practice<0:
 		var known: int = campaign.state.seen.size()
 		campaign.meet(hunt)
@@ -370,6 +404,10 @@ func _input(event: InputEvent) -> void:
 		$Sound.unlock_web()
 	if settings.visible:
 		if settings.handle(event):
+			get_viewport().set_input_as_handled()
+		return
+	if shrine_forge.visible:
+		if shrine_forge.handle_input(event):
 			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseMotion and not menu:
@@ -441,6 +479,10 @@ func _input(event: InputEvent) -> void:
 	elif hunt.result and event.is_action_pressed(bindings.retry):
 		next_hunt()
 	elif not hunt.result:
+		if stages != null and Stages.at_shrine(hunt) and not hunt.advanced.can_execute(hunt) and event.is_action_pressed(bindings.execute):
+			shrine_forge.open(stages, equipment, config.spear)
+			get_viewport().set_input_as_handled()
+			return
 		if hunt.data.has("heal") and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == OS.find_keycode_from_string(hunt.data.heal.key):
 			pressed.heal = true
 			return
@@ -463,10 +505,12 @@ func _input(event: InputEvent) -> void:
 				pressed[key] = true
 
 func _physics_process(_delta: float) -> void:
-	if suspended or chart.visible or camp.ui.visible or settings.visible:
+	if suspended or chart.visible or camp.ui.visible or settings.visible or shrine_forge.visible:
 		return
 	if not menu and not intro and not hunt.result and not options.step():
 		return
+	if $HUD.reward_banner_ticks > 0 and not menu and not intro:
+		$HUD.reward_banner_ticks = maxi(0, $HUD.reward_banner_ticks - 1)
 	if intro > 0:
 		intro -= 1
 		render()
@@ -542,8 +586,10 @@ func render() -> void:
 	$HUD.ending = ending_ticks
 	$Oasis.course = course
 	$Oasis.present(hunt,menu)
-	if loadout.visible or camp.ui.visible:
+	if loadout.visible or camp.ui.visible or shrine_forge.visible:
 		return
+	if stages:
+		$HUD.teeth_count = stages.teeth
 	$HUD.reward = equipment.reward
 	$HUD.update_hunt(hunt,started,$Oasis.to_global($Oasis.screen(hunt.enemy.pos)),$Oasis.to_global($Oasis.screen(hunt.pos)),course)
 	camp.present()

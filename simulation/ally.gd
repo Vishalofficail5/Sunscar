@@ -219,6 +219,8 @@ func _apply_slash_hit(h) -> void:
 	h.score = int(h.score) + lost
 	enemy.flash = maxi(int(enemy.flash), HIT_FLASH_MIN)
 	total_damage += lost
+	if lost > 0 and h.has_method("emit_dmg"):
+		h.emit_dmg(enemy.pos, lost, "ally", name)
 	var poise_damage: int = int(cfg["poise_damage"])
 	if poise_damage > 0 and int(enemy.poise) > 0:
 		enemy.poise = maxi(0, int(enemy.poise) - poise_damage)

@@ -50,17 +50,18 @@ func run() -> void:
 		h.step({})
 	assert(h.hp == 30 and h.materials == 2)
 	h.step({})
-	assert(h.hp == 65)
+	assert(h.hp == 30 + roundi(h.player.health * 0.35) and h.materials == 2)
+	var healed_once: int = h.hp
 	h.step({"heal":true})
 	h.receive(10,Vector2.RIGHT,false)
-	assert(h.hp == 55 and h.healing)
+	assert(h.hp == healed_once - 10 and h.healing)
 	for i in 47:
 		h.step({})
-	assert(h.hp == 90 and h.materials == 1)
+	assert(h.hp == healed_once - 10 + roundi(h.player.health * 0.35) and h.materials == 1)
 	h.hp = 35
 	h.pos = h.Stages.position(p,p.falls)
 	h.step({})
-	assert(h.hp == 85)
+	assert(h.hp == mini(int(h.player.health), 35 + roundi(h.player.health * p.restore)))
 	h.hp = 40
 	h.step({})
 	assert(h.hp == 40)
@@ -71,7 +72,7 @@ func run() -> void:
 		root.get_texture().get_image().save_png("res://qa/pass.png")
 	h.pos = h.Stages.position(p,p.shrine)
 	h.step({})
-	assert(h.saved and h.hp == 100)
+	assert(h.saved and int(h.player.health) == 125 and h.hp == int(h.player.health))
 	g.render()
 	await process_frame
 	await process_frame
@@ -105,7 +106,7 @@ func run() -> void:
 		h.pos = h.Stages.position(p,p.falls)
 		h.hp = 30
 		h.step({})
-		assert(h.wet and h.hp == 80)
+		assert(h.wet and h.hp == mini(int(h.player.health), 30 + roundi(h.player.health * p.restore)))
 		h.pos = h.Stages.position(p,p.start)
 		if i > 1:
 			assert(not h.saved and h.pos == h.Stages.position(p,p.start))
@@ -134,10 +135,14 @@ func run() -> void:
 	st_a.checkpoint = true
 	st_a.stock = 2
 	st_a.life = 77
+	st_a.bonus_hp = 75
+	st_a.teeth = 4
+	st_a.weapon_levels = {"spear": 2}
 	st_a.save_state()
 	var st_b = preload("res://simulation/stages.gd").new()
 	st_b.bind_save(save_file)
 	assert(st_b.index == 3 and st_b.on_path and st_b.checkpoint and st_b.stock == 2 and st_b.life == 77)
+	assert(st_b.bonus_hp == 75 and st_b.teeth == 4 and st_b.weapon_level("spear") == 2)
 	st_b.index = order.size()
 	st_b.save_state()
 	assert(not FileAccess.file_exists(save_file))

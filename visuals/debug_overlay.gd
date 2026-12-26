@@ -67,3 +67,26 @@ static func render(c, h) -> void:
 		var e_state: String = FSM.enemy_state(e)
 		var e_label: String = "%s %s (t:%d)" % [e_name, e_state, int(e.left)]
 		c.draw_string(font, ep + Vector2(-56.0, -110.0), e_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("ffd66a"))
+
+	# Compact screen-space telemetry line below player HUD strips
+	var cur_hp: int = int(h.hp)
+	var max_hp: int = int(h.player.get("health", cur_hp))
+	var pool_active: int = 0
+	var pool_cap: int = 0
+	if "damage_popups" in c and c.damage_popups != null:
+		pool_active = int(c.damage_popups.active_count())
+		pool_cap = int(c.damage_popups.capacity())
+	var teeth: int = int(h.data.get("teeth", 0))
+	var wpn_levels: Dictionary = {}
+	var raw_levels: Variant = h.data.get("weapon_levels", {})
+	if raw_levels is Dictionary:
+		wpn_levels = raw_levels
+	var wpn_id: String = str(h.kit.weapon.get("id", "spear")) if h.kit != null and h.kit.weapon is Dictionary else "spear"
+	var wpn_lvl: int = int(wpn_levels.get(wpn_id, 0))
+	var telemetry: String = "DEBUG | HP: %d/%d | POOL: %d/%d | TEETH: %d | WPN LVL: %d" % [cur_hp, max_hp, pool_active, pool_cap, teeth, wpn_lvl]
+	var inv: float = 1.0 / maxf(0.01, float(c.scale.x))
+	var anchor: Vector2 = (Vector2(30.0, 195.0) - Vector2(c.position)) * inv
+	c.draw_set_transform(anchor, 0.0, Vector2(inv, inv))
+	c.draw_string_outline(font, Vector2.ZERO, telemetry, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color("211621e8"))
+	c.draw_string(font, Vector2.ZERO, telemetry, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("aaffdd"))
+	c.draw_set_transform(Vector2.ZERO)

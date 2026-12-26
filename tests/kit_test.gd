@@ -74,7 +74,7 @@ func weapons() -> void:
 	h.enemy.face = Vector2.LEFT
 	var before := h.enemy.hp
 	release(h,false)
-	check(before-h.enemy.hp == 36,"broken guard stays open")
+	check(before-h.enemy.hp == int(catalog.weapons[1].timing.moves[0].damage),"broken guard stays open")
 	h = fresh(1,1,true)
 	h.enemy.pos = h.pos+Vector2(270,0)
 	release(h,true)
@@ -107,11 +107,12 @@ func weapons() -> void:
 	ticks(h,17)
 	check(h.enemy.hp == 345,"no early firestone damage")
 	h.step({})
-	check(h.enemy.hp == 321 and h.kit.fires.size()==1 and h.markers.has("ignite"),"area damage and tar ignition")
+	var sling_dmg := int(catalog.weapons[3].timing.moves[0].damage)
+	check(h.enemy.hp == 345 - sling_dmg and h.kit.fires.size()==1 and h.markers.has("ignite"),"area damage and tar ignition")
 	h.enemy.pos = pit
 	h.enemy.push = Vector2.ZERO
 	h.step({})
-	check(h.enemy.hp == 308,"burning tar hurts on entry")
+	check(h.enemy.hp == 345 - sling_dmg - int(catalog.weapons[3].ability.damage),"burning tar hurts on entry")
 	h.enemy.pos = h.center
 	ticks(h,182)
 	check(h.kit.fires.is_empty(),"tar fire expires")
@@ -155,7 +156,7 @@ func styles() -> void:
 	h.enemy.pos = h.pos+Vector2.RIGHT*112
 	h.step({"spin":true})
 	ticks(h,8)
-	check(h.kit.embers.size() >= 4 and h.enemy.hp < 330,"Emberbrand spin leaves damaging trail")
+	check(h.kit.embers.size() >= 4 and h.enemy.hp < 345 - int(h.spear.spin.damage),"Emberbrand spin leaves damaging trail")
 	ticks(h,140)
 	check(h.kit.embers.is_empty(),"trail cleanup")
 	h = fresh(0,3)

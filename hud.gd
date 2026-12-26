@@ -21,6 +21,14 @@ var chain: Label
 var prompt: Label
 var notice: Label
 var medicine: Label
+var teeth_badge: Label
+var shrine_prompt: Label
+var reward_banner: Label
+var teeth_count := 0
+var max_hp_cap := 300
+var forge_cost := 2
+var reward_banner_text := ""
+var reward_banner_ticks := 0
 var hint: Label
 var region_name: Label
 var objective: Label
@@ -41,8 +49,21 @@ var task: Label
 var instruction: Label
 var words: Dictionary
 const Training = preload("res://simulation/training.gd")
+const TEETH_BADGE_RECT := Rect2(29, 171, 360, 36)
+const SHRINE_PROMPT_RECT := Rect2(530, 622, 540, 48)
+const REWARD_BANNER_RECT := Rect2(430, 180, 740, 44)
+const BUILD_STATE_BASE_Y: float = 121.0
+const BUILD_STATE_HEAL_Y: float = 214.0
 signal retry_requested
 signal home_requested
+
+func _make_plaque_style(border_color: Color, bg_color: Color = Color("211621f5")) -> StyleBoxFlat:
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = bg_color
+	panel.border_color = border_color
+	panel.set_border_width_all(2)
+	panel.set_corner_radius_all(10)
+	return panel
 
 func setup(cfg: Dictionary, art: Dictionary, ui: Dictionary) -> void:
 	add_child(layer)
@@ -68,12 +89,16 @@ func setup(cfg: Dictionary, art: Dictionary, ui: Dictionary) -> void:
 	prompt = W.label(fight,Rect2(0,0,322,40),22,"",W.SEA,1,1.0)
 	notice = W.label(fight,Rect2(597,30,406,46),24,"",W.BONE,1,0.7)
 	medicine = W.label(fight,Rect2(29,122,360,43),20,"",W.SEA,1)
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color("211621f5")
-	panel.border_color = W.GOLD
-	panel.set_border_width_all(2)
-	panel.set_corner_radius_all(10)
-	medicine.add_theme_stylebox_override("normal",panel)
+	medicine.add_theme_stylebox_override("normal", _make_plaque_style(W.GOLD))
+	teeth_badge = W.label(fight, TEETH_BADGE_RECT, 16, "", W.GOLD, 1)
+	teeth_badge.add_theme_stylebox_override("normal", _make_plaque_style(W.GOLD))
+	teeth_badge.hide()
+	shrine_prompt = W.label(fight, SHRINE_PROMPT_RECT, 19, "", W.SEA, 1, 0.9)
+	shrine_prompt.add_theme_stylebox_override("normal", _make_plaque_style(W.GOLD))
+	shrine_prompt.hide()
+	reward_banner = W.label(fight, REWARD_BANNER_RECT, 18, "", W.BONE, 1, 0.9)
+	reward_banner.add_theme_stylebox_override("normal", _make_plaque_style(W.SEA, Color("231620f5")))
+	reward_banner.hide()
 	hint = W.label(fight,Rect2(500,690,600,54),19,"Move or attack to begin    /    F1 pauses",W.BONE,1)
 	build_state = W.label(fight,Rect2(18,121,405,33),17,"",W.SEA,1)
 	build_state.add_theme_color_override("font_outline_color",W.DARK)
@@ -154,7 +179,9 @@ func update_hunt(h: Hunt, started: bool, enemy_foot: Vector2, player_foot: Vecto
 		return
 	theirs.visible = not h.data.get("dojo",false) and not h.enemy.apex and (not h.challenge or h.enemy.hp > 0)
 	skills.sync(h)
-	build_state.visible = h.powers != null
+	var has_boons: bool = h.boons != null and not h.boons.unlocked.is_empty()
+	build_state.visible = h.powers != null or has_boons
+	build_state.position.y = BUILD_STATE_HEAL_Y if h.data.has("heal") else BUILD_STATE_BASE_Y
 	if h.powers:
 		var p := h.powers
 		var tags := PackedStringArray()
@@ -169,7 +196,7 @@ func update_hunt(h: Hunt, started: bool, enemy_foot: Vector2, player_foot: Vecto
 		if p.mud:
 			tags.append("Root")
 		build_state.text = "  /  ".join(tags)
-	elif h.boons and not h.boons.unlocked.is_empty():
+	elif has_boons:
 		build_state.text = h.boons.badge_text()
 	if theirs.title != h.enemy.cfg.name or theirs.maximum != h.enemy.cfg.health:
 		theirs.title = h.enemy.cfg.name
@@ -182,6 +209,9 @@ func update_hunt(h: Hunt, started: bool, enemy_foot: Vector2, player_foot: Vecto
 		lock_status.text = "[%s] %s   [%s] Next" % [keys.lock,"Locked" if h.target_locked else "Lock",keys.cycle]
 	lock_status.visible = not h.challenge or h.enemy.hp > 0
 	lock_status.modulate = W.SEA if h.target_locked else Color.WHITE
+	if mine.maximum != int(h.player.health):
+		mine.maximum = int(h.player.health)
+		mine.queue_redraw()
 	if mine.value != h.hp:
 		mine.set_hp(h.hp)
 		mine.queue_redraw()
@@ -200,6 +230,21 @@ func update_hunt(h: Hunt, started: bool, enemy_foot: Vector2, player_foot: Vecto
 		medicine.text = "[%s]  HEAL   %d / %d" % [h.data.heal.key,h.materials,h.data.heal.capacity]
 		if h.healing:
 			medicine.text += "    %.1fs" % (h.healing*h.DT)
+	teeth_badge.visible = h.data.has("heal")
+	if teeth_badge.visible:
+		teeth_badge.text = "TEETH  %d   ·   MAX HP  %d/%d" % [teeth_count, int(h.player.health), max_hp_cap]
+	var at_shrine: bool = h.data.has("path") and h.pos.distance_to(h.Stages.position(h.data.path, h.data.path.shrine)) <= float(h.data.get("shrine_radius", h.data.path.touch))
+	shrine_prompt.visible = at_shrine and h.result == ""
+	if shrine_prompt.visible:
+		if teeth_count >= forge_cost:
+			shrine_prompt.text = "[E]  SHRINE FORGE   ·   %d TEETH" % teeth_count
+			shrine_prompt.add_theme_color_override("font_color", W.SEA)
+		else:
+			shrine_prompt.text = "[E]  SHRINE FORGE   ·   NEED %d TEETH" % forge_cost
+			shrine_prompt.add_theme_color_override("font_color", W.GOLD)
+	reward_banner.visible = reward_banner_ticks > 0 and not reward_banner_text.is_empty() and h.result == ""
+	if reward_banner.visible:
+		reward_banner.text = reward_banner_text
 	if h.data.has("path"):
 		if h.enemy.hp <= 0:
 			theirs.hide()

@@ -1,7 +1,8 @@
 {
   "bosses":["dusk_talon","bone_bellower","brineback","kilnfang","matriarch","leviathan","cinderwing","blight_stalker","skybreaker_titan","sun_eater","void_regent"],
-  "hard":{"health":2.35,"speed":1.32,"poise":2.2,"damage":1.65,"rest":0.52},
-  "tier_scale":{"health":0.22,"poise":0.16,"damage":0.08,"speed":0.025,"rest":-0.025},
+  "hard":{"health":1.40,"speed":1.06,"poise":1.25,"damage":1.05,"rest":0.90},
+  "tier_scale":{"health":0.08,"poise":0.06,"damage":0.03,"speed":0.012,"rest":-0.015},
+  "min_rest_mult":0.72,
   "difficulty_overrides":{
     "dusk_talon":{"health":1.0,"speed":1.0,"poise":1.0,"damage":0.9,"rest":1.1}
   },
@@ -39,6 +40,20 @@
     "spawns":[[710,-90],[1360,100],[1920,0],[2830,-95],[3370,85]],
     "patrol":105,"pace":75,"detect":460,
     "mini":{"health":42,"poise":80,"first_delay":9,"variance":3,"recovery":36,"rise_lead":12},
-    "min_damage":14,"max_damage":21
+    "min_damage":20,"max_damage":32
+  },
+  "progression":{
+    "base_hp":100,
+    "hp_per_boss":25,
+    "max_hp":300,
+    "teeth":{
+      "min_drop":1,
+      "max_drop":5,
+      "weights":[22,25,24,17,12],
+      "cost":2,
+      "damage_mult_per_level":0.15,
+      "max_level":10,
+      "shrine_radius":130
+    }
   }
 }

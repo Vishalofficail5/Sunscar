@@ -88,7 +88,7 @@ func run() -> void:
 	check(h.kit.stones.size()==1 and h.kit.stones[0].target.is_equal_approx(h.enemy.pos),"Q locks firestone landing point")
 	for i in 22:
 		game._physics_process(1.0/60.0)
-	check(h.enemy.hp == 321,"delayed staff projectile hit through scene")
+	check(h.enemy.hp == 345 - int(state.catalog.weapons[3].timing.moves[0].damage),"delayed staff projectile hit through scene")
 	game.reset()
 	check(game.hunt.kit.stones.is_empty() and game.hunt.kit.weapon.id == "sling","retry keeps choices and clears projectiles")
 	game.start_training()

@@ -8,6 +8,8 @@ var contrast := false
 var signs := true
 var debug_enabled := false
 const DebugOverlay = preload("res://visuals/debug_overlay.gd")
+const DamageNumbers = preload("res://visuals/damage_numbers.gd")
+var damage_popups: DamageNumbers
 const AllyView = preload("res://visuals/ally.gd")
 const BoonsView = preload("res://visuals/boons.gd")
 var signals := preload("res://visuals/signals.gd").new()
@@ -47,6 +49,7 @@ func setup(resources: Dictionary, arena: Dictionary, visual: Dictionary, pit_rad
 	projection = arena.projection
 	hazards = field.cache(self,pit_radius)
 	apex_art.cache(self)
+	damage_popups = DamageNumbers.new(visual.get("damage_numbers", {}))
 
 func screen(point: Vector2) -> Vector2:
 	return Vector2(point.x, 450 + point.y * projection)
@@ -68,6 +71,8 @@ func present(hunt: Hunt, in_menu: bool) -> void:
 		pack.tracks.clear()
 		fx = Impacts.new(cfg.motion)
 		field = preload("res://visuals/battlefield.gd").new()
+		if damage_popups:
+			damage_popups.clear()
 	h = hunt
 	menu = in_menu
 	air.t += 1.0/60.0
@@ -93,6 +98,8 @@ func present(hunt: Hunt, in_menu: bool) -> void:
 		fx.quiet = air.quiet
 		fx.advance(self,h,hero,rival)
 		field.advance(self,h,hero,rival)
+		if damage_popups and intro == 0:
+			damage_popups.step(1.0 / 60.0)
 		camera.update(h,screen(h.pos),screen(h.enemy.pos),cfg.camera)
 		scale = Vector2.ONE * camera.zoom()
 		position = camera.origin
@@ -203,6 +210,8 @@ func _draw() -> void:
 			projectile(actor)
 	if not h.data.has("path") and (not h.terrain or h.terrain.region.art in ["arena","canopy","tangle"]):
 		air.foreground(self,camera.origin,covered,false)
+	if damage_popups:
+		damage_popups.draw(self)
 	if debug_enabled:
 		DebugOverlay.render(self,h)
 	if h.target_locked and not h.result and h.enemy.hp > 0 and not h.enemy.buried():

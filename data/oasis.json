@@ -12,5 +12,19 @@
     "walk":[0,1,2,3],"beast_walk":[0,1,0,2],"windup_fraction":0.37,"tail_sway":4.0,"cloth_sway":3.0},
   "menu":{"title":"SUNSCAR","kicker":"THE  OASIS  HUNT","start":"Begin hunt","guide":"Controls","quit":"Exit","back":"Back","retry":"Hunt again","home":"Main menu"},
   "audio_jitter":{"pitch":0.08,"volume_db":0.7,"cues":["step","impact","thrust","crush","slice","lob","evade"]},
-  "hp_trail":{"delay":0.22,"rate":2.6}
+  "hp_trail":{"delay":0.22,"rate":2.6},
+  "damage_numbers":{
+    "pool_size":48,
+    "lifetime":0.85,
+    "rise_speed":78.0,
+    "gravity":88.0,
+    "spread_x":54.0,
+    "base_offset_y":-128.0,
+    "pop_duration":0.14,
+    "pop_scale":1.42,
+    "outline_size":6,
+    "fade_start":0.45,
+    "sizes":{"hit":26,"heavy":34,"counter":38,"guard":22,"boon":21,"ally":22,"hazard":26,"player_hit":30,"heal":28},
+    "colors":{"hit":"fff2c6","heavy":"ffbe4f","counter":"7ef5da","guard":"b8b4c4","boon":"ff904d","ally":"ffd0ec","hazard":"ffaa70","player_hit":"ff5c5c","heal":"6dffb0"}
+  }
 }

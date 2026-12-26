@@ -187,10 +187,10 @@ func on_dodge(h) -> void:
 	var life: int = int(dash_cfg.get("burst_ticks", _default_burst_ticks()))
 	var origin: Vector2 = h.pos
 	var targets: Array = _foes_in_radius(h, origin, radius, null)
+	last_event = str(_entry(ID_PHOENIX_DASH).get("name", "Phoenix Dash"))
 	for actor in targets:
 		_deal_bonus(h, actor, dmg)
 	_push_burst("phoenix", origin, radius, _boon_color(ID_PHOENIX_DASH), life)
-	last_event = str(_entry(ID_PHOENIX_DASH).get("name", "Phoenix Dash"))
 
 
 func tick(h) -> void:
@@ -324,10 +324,10 @@ func _trigger_bone_shatter(h, target, center: Vector2) -> void:
 	var radius: float = float(shock_cfg.get("radius", 0.0))
 	var life: int = int(shock_cfg.get("burst_ticks", _default_burst_ticks()))
 	var targets: Array = _foes_in_radius(h, center, radius, target)
+	last_event = str(_entry(ID_BONE_SHATTER).get("name", "Bone Shatter"))
 	for actor in targets:
 		_deal_bonus(h, actor, dmg)
 	_push_burst("shock", center, radius, _boon_color(ID_BONE_SHATTER), life)
-	last_event = str(_entry(ID_BONE_SHATTER).get("name", "Bone Shatter"))
 
 
 func _trigger_storm_arc(h, target) -> void:
@@ -341,6 +341,7 @@ func _trigger_storm_arc(h, target) -> void:
 	var color: Color = _boon_color(ID_STORM_ARC)
 
 	arc_cd = cooldown
+	last_event = str(_entry(ID_STORM_ARC).get("name", "Storm Arc"))
 	var struck: Array = []
 	var origin: Vector2 = target.pos
 	if _is_hittable(target):
@@ -359,18 +360,16 @@ func _trigger_storm_arc(h, target) -> void:
 		origin = next_target.pos
 		remaining_jumps -= 1
 
-	last_event = str(_entry(ID_STORM_ARC).get("name", "Storm Arc"))
-
 
 func _trigger_ember_nova(h, target, center: Vector2, nova_cfg: Dictionary) -> void:
 	var dmg: int = int(nova_cfg.get("damage", 0))
 	var radius: float = float(nova_cfg.get("radius", 0.0))
 	var life: int = int(nova_cfg.get("burst_ticks", _default_burst_ticks()))
 	var targets: Array = _foes_in_radius(h, center, radius, target)
+	last_event = str(_entry(ID_EMBER_NOVA).get("name", "Ember Nova"))
 	for actor in targets:
 		_deal_bonus(h, actor, dmg)
 	_push_burst("nova", center, radius, _boon_color(ID_EMBER_NOVA), life)
-	last_event = str(_entry(ID_EMBER_NOVA).get("name", "Ember Nova"))
 
 
 func _trigger_siphon(h, from_pos: Vector2) -> void:
@@ -382,6 +381,8 @@ func _trigger_siphon(h, from_pos: Vector2) -> void:
 	var before_hp: int = int(h.hp)
 	h.hp = mini(max_hp, before_hp + heal_amount)
 	var healed: int = int(h.hp) - before_hp
+	if healed > 0 and h.has_method("emit_dmg"):
+		h.emit_dmg(h.pos, healed, "heal", "Siphon")
 	bursts.append({
 		"kind": "siphon",
 		"pos": h.pos,
@@ -401,10 +402,10 @@ func _trigger_thunder_cleave(h, target, center: Vector2) -> void:
 	var radius: float = float(cleave_cfg.get("radius", 0.0))
 	var life: int = int(cleave_cfg.get("burst_ticks", _default_burst_ticks()))
 	var targets: Array = _foes_in_radius(h, center, radius, target)
+	last_event = str(_entry(ID_THUNDER_CLEAVE).get("name", "Thunder Cleave"))
 	for actor in targets:
 		_deal_bonus(h, actor, dmg)
 	_push_burst("cleave", center, radius, _boon_color(ID_THUNDER_CLEAVE), life)
-	last_event = str(_entry(ID_THUNDER_CLEAVE).get("name", "Thunder Cleave"))
 
 
 func _tick_bursts() -> void:
@@ -433,6 +434,7 @@ func _tick_dots(h, pool: Array[Dictionary], is_venom: bool) -> void:
 		if next_tick <= 0:
 			var stacks: int = int(entry.get("stacks", 1)) if is_venom else 1
 			var raw_dmg: int = int(entry.get("damage", 0)) * stacks
+			last_event = "Venom" if is_venom else "Burn"
 			var dealt_now: int = _deal_bonus(h, target, raw_dmg)
 			if dealt_now > 0:
 				var fallback_col: String = str(fx_cfg.get("default_color", FALLBACK_COLOR))
@@ -509,6 +511,8 @@ func _deal_bonus(h, actor, raw_damage: int) -> int:
 	actor.hp = maxi(1 if is_training else 0, int(actor.hp) - dmg)
 	h.dealt = int(h.dealt) + dmg
 	h.score = int(h.score) + dmg
+	if h.has_method("emit_dmg"):
+		h.emit_dmg(actor.pos, dmg, "boon", last_event)
 	var flash_min: int = int(fx_cfg.get("flash_ticks", FALLBACK_FLASH_TICKS))
 	actor.flash = maxi(int(actor.flash), flash_min)
 	return dmg

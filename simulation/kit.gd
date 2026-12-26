@@ -94,6 +94,7 @@ func bonus(h, amount: int, label: String, e) -> void:
 	e.hp -= lost
 	h.score += lost
 	h.mark("secondary",e.pos)
+	h.emit_dmg(e.pos,lost,"boon",label)
 	e.flash = maxi(e.flash,3)
 	show("%s  %d" % [label,lost])
 

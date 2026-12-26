@@ -65,7 +65,7 @@ func defense() -> void:
 	h.step({"attack":true})
 	check(h.action == "counter" and not h.counter_left, "consume last counter tick")
 	wait_ticks(h, 5)
-	check(h.enemy.hp == before_counter - 89 and h.action == "recover", "counter connects once")
+	check(h.enemy.hp == before_counter - int(data.spear.counter.damage) and h.action == "recover", "counter connects once")
 	h = incoming("spin", 2)
 	wait_ticks(h, 51)
 	h.step({"attack":true})
@@ -100,7 +100,7 @@ func spear_moves() -> void:
 		wait_ticks(h, age - 1, {"held":true})
 		check(h.enemy.hp == 345, "no damage while charging")
 		h.step({})
-		check(h.enemy.hp == (278 if age == 28 else 326), "charge threshold %d" % age)
+		check(h.enemy.hp == (345 - int(data.spear.heavy.damage) if age == 28 else 345 - int(data.spear.moves[0].damage)), "charge threshold %d" % age)
 	h = fixture()
 	h.step({"attack":true,"aim":Vector2.LEFT})
 	wait_ticks(h, 3)
@@ -108,7 +108,7 @@ func spear_moves() -> void:
 	h = fixture()
 	h.step({"spin":true})
 	wait_ticks(h, 6)
-	check(h.enemy.hp == 330, "spin strike")
+	check(h.enemy.hp == 345 - int(data.spear.spin.damage), "spin strike")
 
 func predator() -> void:
 	var h := Hunt.new(data, 29)

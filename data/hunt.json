@@ -5,13 +5,13 @@
   "spear": {
     "combo_window":42, "charge_ticks":28, "charge_speed":0.56, "recovery_speed":0.79,
     "moves":[
-      {"name":"Thrust", "windup":3,"recovery":10,"reach":167,"arc":56,"damage":19,"poise":14,"push":8,"weight":0.0},
-      {"name":"Lunge", "windup":3,"recovery":12,"reach":187,"arc":68,"damage":24,"poise":19,"push":13,"weight":0.25},
-      {"name":"Sweep", "windup":5,"recovery":19,"reach":197,"arc":210,"damage":41,"poise":32,"push":114,"weight":1.0}
+      {"name":"Thrust", "windup":3,"recovery":10,"reach":167,"arc":56,"damage":24,"poise":14,"push":8,"weight":0.0},
+      {"name":"Lunge", "windup":3,"recovery":12,"reach":187,"arc":68,"damage":30,"poise":19,"push":13,"weight":0.25},
+      {"name":"Sweep", "windup":5,"recovery":19,"reach":197,"arc":210,"damage":50,"poise":32,"push":114,"weight":1.0}
     ],
-    "heavy":{"name":"Charged thrust","recovery":21,"reach":240,"arc":67,"damage":67,"poise":44,"push":85,"weight":1.0},
-    "spin":{"name":"Spin","windup":6,"reach":145,"arc":360,"damage":15,"poise":10,"push":0,"weight":0.2},
-    "counter":{"name":"Counter","windup":5,"recovery":14,"reach":215,"approach":202,"arc":135,"damage":89,"poise":50,"push":92,"weight":1.0}
+    "heavy":{"name":"Charged thrust","recovery":21,"reach":240,"arc":67,"damage":82,"poise":44,"push":85,"weight":1.0},
+    "spin":{"name":"Spin","windup":6,"reach":145,"arc":360,"damage":19,"poise":10,"push":0,"weight":0.2},
+    "counter":{"name":"Counter","windup":5,"recovery":14,"reach":215,"approach":202,"arc":135,"damage":108,"poise":50,"push":92,"weight":1.0}
   },
   "enemy": {
     "name":"Frillmaw","row":1,"pose":4,"size":178,"poise":110,"advice":"Reflect the venom with a timed spin.","health":345,"speed":194,"stand_off":117,"body":74,

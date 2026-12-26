@@ -200,6 +200,7 @@ func displace(h, e) -> void:
 	e.hp = maxi(0,e.hp-int(hazard.damage))
 	h.score += int(hazard.damage)
 	h.mark("pit" if pit else "slam",e.pos)
+	h.emit_dmg(e.pos,int(hazard.damage),"hazard","Tar pit" if pit else "Wall slam")
 	h.impact(h.pos.direction_to(e.pos),1.0,"Tar pit" if pit else "Wall slam")
 	h.cues.append("clack")
 	if e.mode != "stagger":

@@ -11,6 +11,7 @@ signal on_reflect()
 signal on_death(is_player: bool, id: String)
 signal on_heal(amount: int, hp: int)
 signal on_state_changed(actor_id: String, old_state: String, new_state: String)
+signal on_damage_number(world_pos: Vector2, amount: int, kind: String, label: String)
 
 var last_tick: int = -1
 var _last_hunt_id: int = -1
@@ -108,6 +109,13 @@ func emit_from_hunt(h) -> void:
 		if int(actor.hp) <= 0 and not _dead_actors.has(actor_key):
 			_dead_actors[actor_key] = true
 			on_death.emit(false, eid)
+
+	if "damage_events" in h:
+		for raw_ev in h.damage_events:
+			if raw_ev is Dictionary:
+				var ev: Dictionary = raw_ev
+				var ev_pos: Vector2 = ev.get("pos", Vector2.ZERO)
+				on_damage_number.emit(ev_pos, int(ev.get("amount", 0)), str(ev.get("kind", "hit")), str(ev.get("label", "")))
 
 	_last_hp = cur_hp
 	_last_dealt = cur_dealt
