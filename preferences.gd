@@ -24,6 +24,8 @@ func setup(g) -> void:
 	slot = Slot.new(path+"options." if path else "")
 	var d := slot.restore(valid)
 	values = d.get("values",BASE.duplicate())
+	if d.is_empty() and OS.has_feature("web"):
+		values.quality = 1
 	keys = d.get("keys",factory.duplicate())
 	apply(not d.is_empty() and not g.profile_path)
 

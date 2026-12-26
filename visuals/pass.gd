@@ -70,13 +70,16 @@ func paint_cached(canvas: Node2D, p: Dictionary) -> void:
 func ground(c) -> void:
 	var h = c.h
 	var p: Dictionary = h.data.path
-	var x0 := floori((h.pos.x-960)/160)*160
+	var is_web := OS.has_feature("web")
+	var step := 240 if is_web else 160
+	var x0 := floori((h.pos.x-960)/step)*step
 	if x0 != origin or theme != p.theme:
 		rebuild(c,p,x0)
 	var tex: Texture2D = bake_vp.get_texture()
 	if tex:
 		c.draw_texture(tex,Vector2(x0,-150))
-	for i in 48:
+	var motes := 16 if is_web else 48
+	for i in motes:
 		var x := x0+posmod(i*173-x0,2160)
 		var y := (i*419)%1300-200
 		var a := Vector2(x+8*sin(c.air.t+i),y)
