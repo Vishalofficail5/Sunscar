@@ -1,0 +1,14 @@
+{
+  "name":"Training","complete":"Training complete","reward":"All eight skills learned. Ready for the hunt?",
+  "step_delay":32,"retry_delay":78,"lead":54,"distance":125,"travel":145,"stone_offset":[63,26],"stone_radius":112,"speed":13,"stone_hit":53,
+  "lessons":[
+    {"id":"move","label":"Footwork","hint":"Move with {up} {left} {down} {right}. Use F1 to slow time.","range":410},
+    {"id":"combo","label":"Three strikes","hint":"Aim at Frillmaw. Tap {attack} in rhythm for three hits.","range":107},
+    {"id":"charge","label":"Charged thrust","hint":"Hold {attack} until Release appears. Aim at Frillmaw and let go.","range":163},
+    {"id":"dodge","label":"Dodge","hint":"Press {dodge} as the inner ring reaches the edge of the bite.","range":133,"attack":"bite"},
+    {"id":"parry","label":"Parry","hint":"Stand your ground. Press {spin} just before the bite lands.","range":133,"attack":"bite"},
+    {"id":"counter","label":"Counter","hint":"Press {attack} before the counter bar empties.","range":133},
+    {"id":"reflect","label":"Return the shot","hint":"Press {spin} when the incoming orb reaches your feet.","range":435,"attack":"spit"},
+    {"id":"stone","label":"Firestone","hint":"Stand near the ember. Aim at Frillmaw and press {spin}.","range":380}
+  ]
+}

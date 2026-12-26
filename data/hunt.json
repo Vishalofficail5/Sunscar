@@ -1,0 +1,46 @@
+{
+  "arena": {"title":"Sunscar Oasis", "seed":8721, "seconds":75, "center":[800,40], "bounds":[646,446], "projection":0.68, "hunter_spawn":[555,32], "enemy_spawn":[1060,32]},
+  "timing":{"buffer_ticks":6,"recover_cancel":1,"spin_cancel":10},
+  "hunter": {"health":100, "speed":325, "acceleration":3400, "hurt_ticks":10, "grace_ticks":29, "dodge_speed":920, "dodge_ticks":14, "invulnerable":12, "perfect":6, "dodge_cooldown":40, "parry":9, "spin_ticks":19, "spin_cooldown":45, "counter_window":52},
+  "spear": {
+    "combo_window":42, "charge_ticks":28, "charge_speed":0.56, "recovery_speed":0.79,
+    "moves":[
+      {"name":"Thrust", "windup":3,"recovery":10,"reach":167,"arc":56,"damage":19,"poise":14,"push":8,"weight":0.0},
+      {"name":"Lunge", "windup":3,"recovery":12,"reach":187,"arc":68,"damage":24,"poise":19,"push":13,"weight":0.25},
+      {"name":"Sweep", "windup":5,"recovery":19,"reach":197,"arc":210,"damage":41,"poise":32,"push":114,"weight":1.0}
+    ],
+    "heavy":{"name":"Charged thrust","recovery":21,"reach":240,"arc":67,"damage":67,"poise":44,"push":85,"weight":1.0},
+    "spin":{"name":"Spin","windup":6,"reach":145,"arc":360,"damage":15,"poise":10,"push":0,"weight":0.2},
+    "counter":{"name":"Counter","windup":5,"recovery":14,"reach":215,"approach":202,"arc":135,"damage":89,"poise":50,"push":92,"weight":1.0}
+  },
+  "enemy": {
+    "name":"Frillmaw","row":1,"pose":4,"size":178,"poise":110,"advice":"Reflect the venom with a timed spin.","health":345,"speed":194,"stand_off":117,"body":74,
+    "first_delay":38,"variance":10,"bite_range":175,"bite_radius":106,"bite_windup":37,"bite_damage":21,
+    "spit_windup":44,"spit_damage":16,"shot_speed":540,"shot_radius":32,"return_speed":870,
+    "return_damage":54,"recovery":45,"stun":35,"range_cooldown":90,"rise_lead":21
+  },
+  "rivals":[
+    {"name":"Redcrest","row":0,"pose":5,"size":175,"health":280,"speed":265,"body":69,"poise":95,
+     "first_delay":36,"variance":8,"recovery":34,"stun":37,"rise_lead":18,"advice":"Keep moving. Dodge out of the landing circle.",
+     "attack":{"kind":"pounce","range":430,"radius":98,"windup":31,"travel":14,"damage":23}},
+    {"name":"Stonehorn","row":2,"pose":6,"size":224,"health":385,"speed":162,"body":94,"poise":136,
+     "first_delay":30,"variance":9,"recovery":54,"stun":45,"rise_lead":22,"advice":"Flank the shield or pierce it with a charged thrust.",
+     "armor":{"arc":148,"fraction":0.26},
+     "attack":{"kind":"gore","range":192,"radius":140,"windup":46,"travel":0,"damage":32}},
+    {"name":"Cinderjaw","row":3,"pose":7,"size":215,"health":355,"speed":201,"body":87,"poise":118,
+     "first_delay":42,"variance":6,"recovery":58,"stun":42,"rise_lead":21,"advice":"Sidestep the charge. Strike while it recovers.",
+     "attack":{"kind":"charge","range":625,"radius":82,"windup":43,"travel":32,"damage":30,"distance":715}}
+  ],
+  "advanced":{
+    "fury":{"maximum":100,"parry":34,"perfect":24,"evade":12,"counter":30,"duration":330,"power":1.65},
+    "execute":{"range":166,"duration":24,"contact":12,"heal":14,"stagger":115,"parry":38},
+    "throw":{"name":"Pin","reach":164,"windup":13,"recovery":16,"speed":26,"radius":55,"carry":285,"damage":39,"weight":0.85,"push":0,"hold":146,"retrieve":100,"rip":72},
+    "unarmed":[
+      {"name":"Shove","windup":4,"recovery":10,"reach":132,"arc":105,"damage":11,"push":55,"weight":0.23},
+      {"name":"Kick","windup":6,"recovery":13,"reach":149,"arc":105,"damage":22,"push":100,"weight":0.58}],
+    "wall":{"damage":29,"stun":41,"min_speed":2.2,"min_push":50},
+    "pit":{"locations":[[420,-194],[1179,265]],"radius":75,"damage":42,"stun":58,"slow":0.57}
+  },
+  "feel":{"stop_light":0.042,"stop_heavy":0.059,"slow_ticks":18,"slow_factor":0.40,"shake_light":3.0,"shake_heavy":9.0,"shake_decay":0.77,"flash_ticks":6,"knock_decay":0.78,"spin_speed":0.76},
+  "controls":{"left":"A","right":"D","up":"W","down":"S","dodge":"Space","attack":"Mouse1","spin":"Mouse2","lock":"Q","cycle":"Tab","toss":"T","execute":"E","fury":"F","retry":"R","exit":"Escape"}
+}

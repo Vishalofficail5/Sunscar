@@ -1,0 +1,13 @@
+.godot/
+.tools/
+dist/
+qa/
+*.log
+*.tmp
+*.bak
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.mp4

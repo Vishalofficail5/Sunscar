@@ -1,0 +1,136 @@
+extends Node
+## Independent voices let the rising attack cue overlap a parry.
+var voices := {}
+var music: AudioStreamPlayer
+var fade: Tween
+const MIX := ["master","music","combat","environment","ui"]
+var fades := {}
+var last_tick := -1
+const DEFAULT_JITTER_PITCH := 0.08
+const DEFAULT_JITTER_VOLUME_DB := 0.7
+const MAX_PITCH_JITTER := 0.5
+const DEFAULT_SFX_DB := -5.0
+var jitter := {}
+var base_db := {}
+var rng := RandomNumberGenerator.new()
+
+func _exit_tree() -> void:
+	# Let the mixer release queued PCM buffers before the tree unloads their streams.
+	for voice in voices.values():
+		voice.stop()
+	OS.delay_msec(200)
+
+func mix(values: Dictionary) -> void:
+	for key in MIX:
+		var index := AudioServer.get_bus_index("Sunscar_"+key)
+		AudioServer.set_bus_mute(index,values[key]==0)
+		AudioServer.set_bus_volume_db(index,linear_to_db(maxf(0.001,values[key]/100.0)))
+
+func bed(key: String,db: float) -> void:
+	var sound: AudioStreamPlayer = voices[key]
+	if fades.has(key):
+		fades[key].kill()
+	if not sound.playing:
+		sound.volume_db = -55
+		sound.play()
+	var tween := create_tween()
+	fades[key] = tween
+	tween.tween_property(sound,"volume_db",db,0.6)
+	if db<=-55:
+		tween.tween_callback(sound.stop)
+
+func scene(mode: String) -> void:
+	last_tick = -1
+	bed("brook",-11 if mode=="menu" else -19)
+	bed("grove",-9 if mode=="menu" else -55)
+	bed("drums",-9 if mode=="fight" else -55)
+
+func feedback(h) -> void:
+	if h.ticks==last_tick:
+		return
+	last_tick = h.ticks
+	if h.markers.has("parry") or h.markers.has("reflect"):
+		play_cue("deflect")
+	if h.markers.has("impact") or h.markers.has("wound"):
+		play_cue("impact")
+	match h.markers.get("begin",""):
+		"dodge": play_cue("evade")
+		"counter": play_cue("riposte")
+	if h.ticks%19==1 and h.action=="idle" and h.velocity.length()>120:
+		play_cue("step")
+
+func click() -> void:
+	play_cue("select")
+
+func setup(resources: Dictionary, jitter_cfg := {}) -> void:
+	jitter = jitter_cfg
+	rng.randomize()
+	for id in MIX:
+		if AudioServer.get_bus_index("Sunscar_"+id)<0:
+			AudioServer.add_bus()
+			var index := AudioServer.bus_count-1
+			AudioServer.set_bus_name(index,"Sunscar_"+id)
+			AudioServer.set_bus_send(index,"Master" if id=="master" else "Sunscar_master")
+	for key in ["grove","drums","brook","evade","step","impact","select","deflect","riposte","alarm","clack", "hiss", "rise", "roar", "shatter", "umbra", "anvil", "tideline", "bonebeat", "crosswind", "thunderhead", "nightbloom", "ashfall", "undertow", "footfall", "eclipse", "thrust", "crush", "slice", "lob"]:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = resources[key]
+		voice.volume_db = -16.0 if key=="step" else -5.0
+		base_db[key] = voice.volume_db
+		voice.bus = "Sunscar_combat"
+		if key=="select":
+			voice.bus = "Sunscar_ui"
+		if key in ["grove","drums","brook"]:
+			voice.bus = "Sunscar_environment" if key=="brook" else "Sunscar_music"
+			var bed_loop := voice.stream.duplicate() as AudioStreamWAV
+			bed_loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			bed_loop.loop_end = roundi(bed_loop.get_length()*bed_loop.mix_rate)
+			voice.stream = bed_loop
+		add_child(voice)
+		voices[key] = voice
+		if key in ["eclipse","footfall","undertow","ashfall","nightbloom","thunderhead","crosswind","bonebeat","tideline","anvil","umbra"]:
+			voice.bus = "Sunscar_music"
+			music = voice
+			var loop := voice.stream.duplicate() as AudioStreamWAV
+			loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			loop.loop_end = roundi(loop.get_length()*loop.mix_rate)
+			voice.stream = loop
+
+func score(layer: String, phase := 0) -> void:
+	if fade:
+		fade.kill()
+	if layer == "":
+		if music.playing:
+			fade = create_tween()
+			fade.tween_property(music,"volume_db",-55.0,0.5)
+			fade.tween_callback(music.stop)
+		return
+	if music != voices[layer]:
+		music.stop()
+	music = voices[layer]
+	if not music.playing:
+		music.volume_db = -50.0
+		music.play()
+	fade = create_tween().set_parallel()
+	fade.tween_property(music,"volume_db",-10.0+phase,0.75)
+	fade.tween_property(music,"pitch_scale",1.0+phase*0.07,1.2)
+
+func play_cue(key: String) -> void:
+	if not voices.has(key):
+		return
+	var voice: AudioStreamPlayer = voices[key]
+	var base := float(base_db.get(key, DEFAULT_SFX_DB))
+	if key in jitter.get("cues", []):
+		var pitch_range := clampf(float(jitter.get("pitch", DEFAULT_JITTER_PITCH)), 0.0, MAX_PITCH_JITTER)
+		var volume_range := maxf(0.0, float(jitter.get("volume_db", DEFAULT_JITTER_VOLUME_DB)))
+		voice.pitch_scale = rng.randf_range(1.0 - pitch_range, 1.0 + pitch_range)
+		voice.volume_db = base + rng.randf_range(-volume_range, volume_range)
+	else:
+		voice.pitch_scale = 1.0
+		voice.volume_db = base
+	voice.play()
+
+func silence() -> void:
+	for voice in voices.values():
+		if voice != music and voice not in [voices.brook,voices.grove,voices.drums]:
+			voice.stop()
+	score("")

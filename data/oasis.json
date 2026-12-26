@@ -1,0 +1,16 @@
+{
+  "camera":{"rest":1.065,"near":1.145,"impact":0.018,"lead":0.098,"lead_y":0.68,"follow":0.085,"shake":0.86,"deadzone":28.0,"trauma_decay":0.045,"trauma_hit":0.42,"trauma_heavy":0.85,"max_shake":18.0,"shake_freq":2.7,"shake_sway":0.35,"zoom_damp":0.084,"kick_decay":0.86,"impact_threshold":7.0,"hit_threshold":2.0,"focus_weight":0.36,"focus_offset_y":-38.0,"near_min":220.0,"near_max":840.0,"fit_width":1398.0,"fit_height":609.0,"overscan":[9.0,5.0],"safe_min":[100.0,178.0],"safe_max":[1500.0,788.0]},
+  "stage":{"dust":52,"seed":2917,"water":[[46,747],[100,767],[131,837],[164,858],[1471,851],[1519,830],[1556,784],[1561,876]]},
+  "cast":{"hunter_size":142,"beast_size":178,
+    "anchors":[[302,290,304,299],[302,302,295,302],[306,307,300,298],[300,311,300,305],[276,277,270,246],[278,282,274,235],[249,253,251,248],[268,274,272,246]],
+    "forward_hand":[230,157],
+    "other":[[[230,164],[250,110],[217,165],[199,166]],[[230,157],[245,146],[114,162],[0,0]],[[235,137],[249,89],[0,0],[113,141]],[[95,154],[91,109],[107,154],[0,0]]],
+    "grips":[[[100,165],[91,147],[151,176],[134,175]],[[116,163],[105,85],[280,108],[196,77]],[[108,162],[110,143],[230,153],[222,164]],[[236,151],[250,141],[267,99],[194,72]]]
+  },
+  "motion":{"hunter_step":23,"beast_step":19,"contact_ticks":3,"recoil":0.14,"death_ticks":24,
+    "trailed_ticks":8,"effect_slots":72,"trail_slots":10,"trail_ticks":7,"drift":0.18,
+    "walk":[0,1,2,3],"beast_walk":[0,1,0,2],"windup_fraction":0.37,"tail_sway":4.0,"cloth_sway":3.0},
+  "menu":{"title":"SUNSCAR","kicker":"THE  OASIS  HUNT","start":"Begin hunt","guide":"Controls","quit":"Exit","back":"Back","retry":"Hunt again","home":"Main menu"},
+  "audio_jitter":{"pitch":0.08,"volume_db":0.7,"cues":["step","impact","thrust","crush","slice","lob","evade"]},
+  "hp_trail":{"delay":0.22,"rate":2.6}
+}

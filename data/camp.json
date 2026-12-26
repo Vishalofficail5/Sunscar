@@ -1,0 +1,109 @@
+{
+  "speed_seconds": 45,
+  "materials": [
+    "Wood",
+    "Stone",
+    "Amber",
+    "Meat"
+  ],
+  "items": [
+    {
+      "name": "Hut",
+      "cost": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "cap": 3,
+      "text": "Start each trail with 1 extra amber per level.",
+      "icon": "hut"
+    },
+    {
+      "name": "Sharpening Obelisk",
+      "cost": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "cap": 3,
+      "text": "Direct hits deal 2 more damage per level.",
+      "icon": "blade"
+    },
+    {
+      "name": "Spirit Totem",
+      "cost": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "cap": 3,
+      "text": "Begin every room with 10 Fury per level.",
+      "icon": "totem"
+    },
+    {
+      "name": "Cooking Spit",
+      "cost": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "cap": 1,
+      "text": "Roast meat for +12% speed on the next trail.",
+      "icon": "fire"
+    }
+  ],
+  "buffs": {
+    "damage": 2,
+    "fury": 10,
+    "speed": 1.12
+  },
+  "rush": [
+    "matriarch",
+    "leviathan",
+    "cinderwing",
+    "blight_stalker",
+    "skybreaker_titan",
+    "sun_eater"
+  ],
+  "patterns": {
+    "Frillmaw": "Short bite up close. Spits venom at range.",
+    "Redcrest": "Leaps at your last position and pauses on landing.",
+    "Stonehorn": "Faces you behind its shield before the horns sweep forward.",
+    "Cinderjaw": "Commits to a straight rush once the charge line appears.",
+    "Dunefin": "Dives into sand and bursts through the marked circle.",
+    "Rival Hunter": "Parries, sidesteps and closes in for a three-hit combination."
+  },
+  "lore": {
+    "Frillmaw": "Its throat fans open before the first bitter rain.",
+    "Redcrest": "The high grass hides its feet, never its crest.",
+    "Stonehorn": "Old scars run in rings around its shield.",
+    "Cinderjaw": "A seam of fire still glows beneath its hide.",
+    "Dunefin": "Sand ripples in the wake of this buried swimmer.",
+    "Rival Hunter": "An exiled hunter still wears the colors of the ridge."
+  },
+  "flavor": {
+    "fire": "A spark carried in a hollow reed.",
+    "mountain": "An oath as old as the cliffs.",
+    "river": "The river remembers every bend.",
+    "sky": "Thunder sleeps inside this feather.",
+    "mirror": "A shard of the first still lake.",
+    "slip": "Tracks vanish just beyond the ridge.",
+    "coal": "Warm long after the fire dies.",
+    "fork": "Two tips split a single shadow.",
+    "hook": "Curved by a lifetime of climbing.",
+    "moss": "Roots wait for the next rain.",
+    "echo": "One strike wakes two valleys.",
+    "stone": "A shell that outlasted its sea.",
+    "fangs": "The sharpest chip stays buried.",
+    "wheel": "Daylight turns on a bone pin.",
+    "idol": "It rattles when the moon is full.",
+    "ash": "A fire that asks for a heartbeat.",
+    "scout": "The high trail opens in the mist.",
+    "storm": "Stormlight caught in amber.",
+    "fang": "The last tooth of a vanished king."
+  }
+}

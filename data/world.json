@@ -1,0 +1,247 @@
+{
+  "seed": 8721,
+  "spawns":[{"at":[1060,32],"first_delay":42},{"at":[930,-166],"first_delay":78}],
+  "vitality":{"Redcrest":125,"Frillmaw":151,"Dunefin":116,"Stonehorn":177,"Cinderjaw":160},
+  "late":4,
+  "wall": [810,-246],
+  "altar": [1000,40],
+  "wandering": {
+    "species": "Redcrest",
+    "name": "Wayfarer",
+    "health": 121,
+    "flags": [
+      "fast",
+      "explosive"
+    ],
+    "at": [1014,236],
+    "first_delay": 117
+  },
+  "relics": {
+    "scout": {
+      "name": "Hawk Eye",
+      "tags": [
+        "scout"
+      ],
+      "rarity": "rare",
+      "trigger": "map",
+      "effect": "reveal",
+      "amount": 1,
+      "text": "See one region farther through fog."
+    },
+    "storm": {
+      "name": "Storm Tooth",
+      "tags": [
+        "storm",
+        "water"
+      ],
+      "rarity": "rare",
+      "trigger": "strike",
+      "effect": "chain",
+      "amount": 34,
+      "text": "Hits in the shallows arc to other wet enemies."
+    }
+  },
+  "traps": {
+    "boulder": {
+      "radius": 142,
+      "warning": 44,
+      "damage": 92
+    },
+    "stalactite": {
+      "radius": 128,
+      "warning": 40,
+      "damage": 113
+    },
+    "vent": {
+      "radius": 95,
+      "warning": 61,
+      "damage": 25,
+      "period": 202
+    },
+    "spore": {
+      "radius": 114,
+      "warning": 75,
+      "damage": 16,
+      "period": 245
+    },
+    "shrine": {
+      "radius": 99,
+      "warning": 55,
+      "damage": 23,
+      "period": 157
+    },
+    "lightning": {
+      "radius": 117,
+      "warning": 63,
+      "damage": 34,
+      "period": 188
+    }
+  },
+  "water": {
+    "radius": 153,
+    "slow": 0.64
+  },
+  "lava": {
+    "immune":["Cinderjaw"],
+    "edge": 0.91,
+    "damage": 14,
+    "interval": 60
+  },
+  "biomes": [
+    {
+      "name": "Sunscar Oasis",
+      "art": "arena",
+      "day": "Noon",
+      "tint": "ffffff",
+      "accent": "ffbd58",
+      "bounds": [646,446],
+      "hint": "Charge or lob a firestone at the cracked wall.",
+      "palette": ["e69743","ffd280","fff1ba"],
+      "paths": [
+        [
+          "Salt Flats",
+          "Redcrest"
+        ],
+        [
+          "Venom Spring",
+          "Frillmaw"
+        ]
+      ],
+      "tar": [
+        [420,-194],
+        [1179,265]
+      ],
+      "rocks": [
+        ["boulder",933,155]
+      ]
+    },
+    {
+      "name": "Ribfall Gorge",
+      "art": "ribfall",
+      "day": "High sun",
+      "tint": "fff4e5",
+      "accent": "ff915a",
+      "bounds": [666,336],
+      "hint": "Charge the hanging fang to drop it on prey.",
+      "palette": ["732532","d97844","ffc780"],
+      "paths": [
+        ["Bone Bridge","Redcrest","Frillmaw"],
+        ["Fang Pass","Frillmaw","Redcrest"]
+      ],
+      "rocks": [
+        ["stalactite",690,116],
+        ["boulder",1040,-91]
+      ]
+    },
+    {
+      "name": "Tanglewater",
+      "art": "tangle",
+      "day": "Afternoon",
+      "tint": "ebfff9",
+      "accent": "60e3cf",
+      "bounds": [628,428],
+      "hint": "Rapids slow movement. Watch for submerged fins.",
+      "palette": ["12404d","37978c","bcf4bb"],
+      "paths": [
+        ["Reed Delta","Dunefin","Redcrest"],
+        ["Drowned Court","Frillmaw","Dunefin"]
+      ],
+      "water": [
+        [680,-30],
+        [938,44],
+        [1190,100]
+      ],
+      "rocks": [
+        ["boulder",517,165]
+      ]
+    },
+    {
+      "name": "Cinder Steps",
+      "art": "cinder",
+      "day": "Sunset",
+      "tint": "ffe0be",
+      "accent": "ff8440",
+      "bounds": [636,412],
+      "hint": "Stay off the lava rim and dodge rising vents.",
+      "palette": ["291d30","71505a","d99470"],
+      "paths": [
+        [
+          "Basalt Run",
+          "Cinderjaw"
+        ],
+        ["Split Caldera","Cinderjaw","Dunefin"]
+      ],
+      "lava": true,
+      "traps": [
+        ["vent",610,165],
+        ["vent",870,-98],
+        ["vent",1090,105]
+      ],
+      "armor": true
+    },
+    {
+      "name": "Sunken Canopy",
+      "art": "canopy",
+      "day": "Dusk",
+      "tint": "f3dcff",
+      "accent": "c2e979",
+      "bounds": [624,430],
+      "hint": "Leave violet spores and the shrine's marked ground.",
+      "palette": ["153737","698950","d9db8b"],
+      "paths": [
+        ["Root Temple","Stonehorn","Dunefin"],
+        ["Orchid Hollow","Redcrest","Frillmaw"]
+      ],
+      "traps": [
+        ["shrine",865,68],
+        ["spore",620,-95],
+        ["spore",1080,-101]
+      ],
+      "water": [
+        [865,210]
+      ]
+    },
+    {
+      "name": "Stormpeak Crags",
+      "art": "stormpeak",
+      "day": "Twilight",
+      "tint": "dae5ff",
+      "accent": "94dcff",
+      "bounds": [647,398],
+      "hint": "Lightning locks onto your feet. Bait it into the den.",
+      "palette": ["243453","6e8fa9","daeaff"],
+      "paths": [
+        ["Thunder Den","Stonehorn","Redcrest"],
+        ["Sky Teeth","Cinderjaw","Frillmaw"]
+      ],
+      "traps": [
+        ["lightning",0,0]
+      ],
+      "water": [
+        [770,0],
+        [1010,0]
+      ],
+      "elite": true
+    },
+    {
+      "name": "Sunscar Oasis",
+      "art": "arena",
+      "day": "Eclipse",
+      "tint": "af95c5",
+      "accent": "f49780",
+      "bounds": [646,446],
+      "hint": "Break the Sun Eater's armor with charged strikes.",
+      "palette": ["e69743","ffd280","fff1ba"],
+      "paths": [
+        [
+          "The Sun Eater"
+        ]
+      ],
+      "tar": [
+        [420,-194],
+        [1179,265]
+      ],
+      "boss": true
+    }
+  ]
+}

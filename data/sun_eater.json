@@ -1,0 +1,39 @@
+{
+  "id":"sun_eater","name":"The Sun Eater","title":"THE SUN EATER","subtitle":"The last light of Sunscar",
+  "advice":"Charge from the front, flank or rear to break a part.",
+  "pose":5,"size":282,"health":2250,"poise":205,"body":103,"speed":203,
+  "seconds":120,"first_delay":32,"variance":5,"recovery":45,"rise_lead":21,"stun":24,
+  "intro":156,"transition":61,"death":72,"execute_damage":148,"push_scale":0.14,
+  "layer":"eclipse","break_cue":"shatter","phase_cue":"roar",
+  "parts":[
+    {"id":"horn","name":"Crown","zone":"Front","angle":58,"hits":2,"fossil":"Sun horn","changes":{"rush":"bite"}},
+    {"id":"tail","name":"Tail","zone":"Rear","angle":125,"hits":1,"fossil":"Sickle spine","changes":{"sweep":"swipe"}},
+    {"id":"plate","name":"Mantle","zone":"Side","hits":1,"fossil":"Gilded scale","changes":{"flare":"ember"}}
+  ],
+  "phases":[
+    {"name":"High sun","at":1.0,"sequence":["rush","sweep","flare","bite"],"speed":1.0,"ring":1.1,"tint":"fff6e4"},
+    {"name":"Afterglow","at":0.68,"sequence":["flare","pounce","sweep","rush"],"speed":1.10,"ring":0.83,"tint":"ffcda8"},
+    {"name":"Eclipse","at":0.34,"sequence":["eclipse","rush","flare","sweep","pounce"],"speed":1.18,"ring":0.68,"tint":"c2a1b2"}
+  ],
+  "vow":{"opener":"lance","third":"crown","variant":{"tier":2,"name":"Black corona","sequence":["corona","rush","pounce","sweep","flare"],"ring":0.61,"tint":"ba88ae"}},
+  "attacks":{
+    "delayed":{"name":"Hollow feint","kind":"charge","range":1000,"radius":79,"windup":85,"feint":42,"travel":27,"distance":900,"damage":24,"rest":50},
+    "wide":{"name":"Long shadow","kind":"flare","range":1550,"radius":128,"windup":65,"travel":0,"damage":22,"rest":49,"count":3,"offset":222},
+    "corona":{"name":"Corona","kind":"flare","range":1550,"radius":105,"windup":59,"travel":0,"damage":31,"rest":41,"count":7,"offset":230},
+    "lance":{"name":"Sun Lance","kind":"charge","range":1000,"radius":71,"windup":34,"travel":22,"damage":32,"distance":1010,"rest":37},
+    "crown":{"name":"Solar Crown","kind":"flare","range":1550,"radius":97,"windup":69,"travel":0,"damage":33,"rest":38,"count":8,"offset":261},
+    "rush":{"name":"Crown rush","kind":"charge","range":780,"radius":89,"windup":47,"travel":31,"damage":25,"distance":770,"rest":47},
+    "bite":{"name":"Bite","kind":"gore","range":200,"radius":102,"windup":33,"travel":0,"damage":15,"rest":52},
+    "sweep":{"name":"Tail sweep","kind":"sweep","range":248,"radius":279,"windup":41,"travel":0,"damage":26,"rest":51},
+    "swipe":{"name":"Claw swipe","kind":"sweep","range":158,"radius":167,"windup":44,"travel":0,"damage":14,"rest":60},
+    "pounce":{"name":"Skyfall","kind":"pounce","range":850,"radius":129,"windup":30,"travel":17,"damage":24,"rest":48},
+    "flare":{"name":"Sunburst","kind":"flare","range":1450,"radius":94,"windup":53,"travel":0,"damage":23,"rest":40,"count":3,"offset":174},
+    "ember":{"name":"Ember","kind":"flare","range":1450,"radius":73,"windup":57,"travel":0,"damage":14,"rest":54,"count":1,"offset":0},
+    "eclipse":{"name":"Black sun","kind":"flare","range":1450,"radius":89,"windup":66,"travel":0,"damage":26,"rest":47,"count":6,"offset":216}
+  },
+  "arena":{"warning":44,"damage":9,"interval":46,"color":"ff7532"},
+  "memory":{"metrics":["parries","dodge_wins","deaths","phase_ticks"],"rules":[
+    {"metric":"deaths","minimum":3,"modifier":"none"},
+    {"metric":"parries","minimum":8,"modifier":"delayed"},
+    {"metric":"dodge_wins","minimum":2,"modifier":"wide"}]}
+}

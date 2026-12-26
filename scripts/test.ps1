@@ -1,0 +1,60 @@
+#requires -Version 7.2
+param([switch]$Offline)
+. "$PSScriptRoot/common.ps1"
+& "$PSScriptRoot/setup.ps1" -EditorOnly -Offline:$Offline
+$work = Join-Path $ToolsDir 'pack'
+New-Item -ItemType Directory -Force -Path $work | Out-Null
+$pack = Join-Path $work 'Sunscar.pck'
+$project = @('--headless','--path',$Root)
+$smoke = @('--fixed-fps','60','--quit-after','120','--','--smoke')
+Invoke-GodotCheck 'import' ($project + '--import')
+$testFlags = $project + @('--fixed-fps','60','--quit-after','240','--script')
+Invoke-GodotCheck 'combat-test' ($testFlags + 'res://tests/combat_test.gd') -Marker 'M1_COMBAT_OK'
+Invoke-GodotCheck 'scene-test' ($testFlags + 'res://tests/scene_test.gd') -Marker 'M1_SCENE_OK'
+Invoke-GodotCheck 'visual-test' ($testFlags + 'res://tests/visual_test.gd') -Marker 'M2_LAYOUT_OK'
+Invoke-GodotCheck 'motion-test' ($testFlags + 'res://tests/motion_test.gd') -Marker 'M3_MOTION_OK'
+Invoke-GodotCheck 'training-test' ($testFlags + 'res://tests/training_test.gd') -Marker 'M3_TRAINING_OK'
+Invoke-GodotCheck 'advanced-test' ($testFlags + 'res://tests/advanced_test.gd') -Marker 'M4_COMBAT_OK'
+Invoke-GodotCheck 'advanced-scene' ($testFlags + 'res://tests/m4_scene.gd') -Marker 'M4_SCENE_OK'
+Invoke-GodotCheck 'apex-test' ($testFlags + 'res://tests/apex_test.gd') -Marker 'M5_APEX_OK'
+Invoke-GodotCheck 'apex-scene' ($testFlags + 'res://tests/apex_scene.gd') -Marker 'M5_SCENE_OK'
+Invoke-GodotCheck 'gate-test' ($testFlags + 'res://tests/matriarch_test.gd') -Marker 'M11A_BOSS_OK'
+Invoke-GodotCheck 'gate-scene' ($testFlags + 'res://tests/matriarch_scene.gd') -Marker 'M11A_SCENE_OK'
+Invoke-GodotCheck 'mire-test' ($testFlags + 'res://tests/leviathan_test.gd') -Marker 'M11B_BOSS_OK'
+Invoke-GodotCheck 'mire-scene' ($testFlags + 'res://tests/leviathan_scene.gd') -Marker 'M11B_SCENE_OK'
+Invoke-GodotCheck 'wing-test' ($testFlags + 'res://tests/cinderwing_test.gd') -Marker 'M11C_BOSS_OK'
+Invoke-GodotCheck 'wing-scene' ($testFlags + 'res://tests/cinderwing_scene.gd') -Marker 'M11C_SCENE_OK'
+Invoke-GodotCheck 'blight-test' ($testFlags + 'res://tests/blight_test.gd') -Marker 'M11D_BOSS_OK'
+Invoke-GodotCheck 'blight-scene' ($testFlags + 'res://tests/blight_scene.gd') -Marker 'M11D_SCENE_OK'
+Invoke-GodotCheck 'titan-test' ($testFlags + 'res://tests/titan_test.gd') -Marker 'M11E_BOSS_OK'
+Invoke-GodotCheck 'titan-scene' ($testFlags + 'res://tests/titan_scene.gd') -Marker 'M11E_SCENE_OK'
+Invoke-GodotCheck 'dusk-test' ($testFlags + 'res://tests/dusk_test.gd') -Marker 'M11F_BOSS_OK'
+Invoke-GodotCheck 'dusk-scene' ($testFlags + 'res://tests/dusk_scene.gd') -Marker 'M11F_SCENE_OK'
+Invoke-GodotCheck 'bellower-test' ($testFlags + 'res://tests/bellower_test.gd') -Marker 'M11G_BOSS_OK'
+Invoke-GodotCheck 'bellower-scene' ($testFlags + 'res://tests/bellower_scene.gd') -Marker 'M11G_SCENE_OK'
+Invoke-GodotCheck 'brine-test' ($testFlags + 'res://tests/brine_test.gd') -Marker 'M11H_BOSS_OK'
+Invoke-GodotCheck 'brine-scene' ($testFlags + 'res://tests/brine_scene.gd') -Marker 'M11H_SCENE_OK'
+Invoke-GodotCheck 'kiln-test' ($testFlags + 'res://tests/kiln_test.gd') -Marker 'M11I_BOSS_OK'
+Invoke-GodotCheck 'kiln-scene' ($testFlags + 'res://tests/kiln_scene.gd') -Marker 'M11I_SCENE_OK'
+Invoke-GodotCheck 'regent-test' ($testFlags + 'res://tests/regent_test.gd') -Marker 'M11J_BOSS_OK'
+Invoke-GodotCheck 'regent-scene' ($testFlags + 'res://tests/regent_scene.gd') -Marker 'M11J_SCENE_OK'
+Invoke-GodotCheck 'kit-test' ($testFlags + 'res://tests/kit_test.gd') -Marker 'M6_KIT_OK'
+Invoke-GodotCheck 'loadout-scene' ($testFlags + 'res://tests/loadout_scene.gd') -Marker 'M6_LOADOUT_OK'
+Invoke-GodotCheck 'ecology-test' ($testFlags + 'res://tests/ecology_test.gd') -Marker 'M7_ECOLOGY_OK'
+Invoke-GodotCheck 'pack-scene' ($testFlags + 'res://tests/pack_scene.gd') -Marker 'M7_PACK_OK'
+Invoke-GodotCheck 'world-test' ($testFlags + 'res://tests/world_test.gd') -Marker 'M8_WORLD_OK'
+Invoke-GodotCheck 'trail-run' ($testFlags + 'res://tests/trail_run.gd') -Marker 'M8_TRAIL_OK'
+Invoke-GodotCheck 'world-scene' ($testFlags + 'res://tests/world_scene.gd') -Marker 'M8_SCENE_OK'
+Invoke-GodotCheck 'events-test' ($testFlags + 'res://tests/events_test.gd') -Marker 'M9_EVENTS_OK'
+Invoke-GodotCheck 'events-scene' ($testFlags + 'res://tests/events_scene.gd') -Marker 'M9_SCENE_OK'
+Invoke-GodotCheck 'build-test' ($testFlags + 'res://tests/build_test.gd') -Marker 'M10_BUILD_OK'
+Invoke-GodotCheck 'build-scene' ($testFlags + 'res://tests/build_scene.gd') -Marker 'M10_SCENE_OK'
+Invoke-GodotCheck 'stages-test' ($testFlags + 'res://tests/stages_test.gd') -Marker 'PASS_OK'
+Invoke-GodotCheck 'save-test' ($testFlags + 'res://tests/save_test.gd') -Marker 'M12_SAVE_OK'
+Invoke-GodotCheck 'camp-test' ($testFlags + 'res://tests/camp_test.gd') -Marker 'M12_CAMP_OK'
+Invoke-GodotCheck 'options-test' ($testFlags + 'res://tests/options_test.gd') -Marker 'M13_SETTINGS_OK'
+Invoke-GodotCheck 'layout-test' ($testFlags + 'res://tests/layout_test.gd') -Marker 'M13_LAYOUT_OK'
+Invoke-GodotCheck 'scene' ($project + $smoke) -Marker 'SUNSCAR_BOOT_OK'
+Invoke-GodotCheck 'export-pack' ($project + @('--export-pack',$Preset,$pack))
+if ((Get-Item -LiteralPath $pack).Length -le 0) { throw 'Empty project pack' }
+Invoke-GodotCheck 'packed-scene' (@('--headless','--main-pack',$pack) + $smoke) -Directory $work -Marker 'SUNSCAR_BOOT_OK'

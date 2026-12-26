@@ -1,0 +1,340 @@
+[
+  {"id":"grove","path":"res://assets/audio/grove.wav","category":"sound","size":[22050,176400],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"drums","path":"res://assets/audio/drums.wav","category":"sound","size":[22050,176400],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"brook","path":"res://assets/audio/brook.wav","category":"sound","size":[22050,176400],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"select","path":"res://assets/audio/select.wav","category":"sound","size":[22050,3087],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"step","path":"res://assets/audio/step.wav","category":"sound","size":[22050,2426],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"evade","path":"res://assets/audio/evade.wav","category":"sound","size":[22050,5513],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"deflect","path":"res://assets/audio/deflect.wav","category":"sound","size":[22050,9261],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"riposte","path":"res://assets/audio/riposte.wav","category":"sound","size":[22050,7277],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"impact","path":"res://assets/audio/impact.wav","category":"sound","size":[22050,28931],"frames":1,"directions":1,"origin":"User supplied (audio)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"alarm","path":"res://assets/audio/alarm.wav","category":"sound","size":[22050,13230],"frames":1,"directions":1,"origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true},
+  {"id":"ribfall","path":"res://assets/ribfall.png","category":"environment","size":[1280,720],"frames":1,"directions":1,"origin":"scripts/forge_regions.gd","licence":"Project generated using user supplied pixels","placeholder":true},
+  {"id":"tangle","path":"res://assets/tangle.png","category":"environment","size":[1280,720],"frames":1,"directions":1,"origin":"scripts/forge_regions.gd","licence":"Project generated using user supplied pixels","placeholder":true},
+  {"id":"cinder","path":"res://assets/cinder.png","category":"environment","size":[1280,720],"frames":1,"directions":1,"origin":"scripts/forge_regions.gd","licence":"Project generated using user supplied pixels","placeholder":true},
+  {"id":"canopy","path":"res://assets/canopy.png","category":"environment","size":[1280,720],"frames":1,"directions":1,"origin":"scripts/forge_regions.gd","licence":"Project generated using user supplied pixels","placeholder":true},
+  {"id":"stormpeak","path":"res://assets/stormpeak.png","category":"environment","size":[1280,720],"frames":1,"directions":1,"origin":"scripts/forge_regions.gd","licence":"Project generated using user supplied pixels","placeholder":true},
+  {
+    "id": "arena",
+    "path": "res://assets/sunscar.png",
+    "category": "environment",
+    "size": [
+      1672,
+      941
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "Supplied by user (pixels)",
+    "licence": "User supplied, rights not independently verified",
+    "placeholder": false
+  },
+  {
+    "id": "hunter",
+    "path": "res://assets/hunter.png",
+    "category": "character",
+    "size": [
+      1254,
+      1254
+    ],
+    "frames": 16,
+    "directions": 4,
+    "origin": "Supplied by user (pixels)",
+    "licence": "User supplied, rights not independently verified",
+    "placeholder": false,
+    "source_only": true
+  },
+  {
+    "id": "beasts",
+    "path": "res://assets/beasts.png",
+    "category": "creature",
+    "size": [
+      1254,
+      1254
+    ],
+    "frames": 16,
+    "directions": 2,
+    "origin": "Supplied by user (pixels)",
+    "licence": "User supplied, rights not independently verified",
+    "placeholder": false,
+    "source_only": true
+  },
+  {
+    "id": "thrust", "path":"res://assets/audio/thrust.wav", "category":"sound",
+    "size":[22050,3720],"frames":1,"directions":1,
+    "origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true
+  },
+  {
+    "id": "crush", "path":"res://assets/audio/crush.wav", "category":"sound",
+    "size":[22050,10800],"frames":1,"directions":1,
+    "origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true
+  },
+  {
+    "id": "slice", "path":"res://assets/audio/slice.wav", "category":"sound",
+    "size":[22050,2460],"frames":1,"directions":1,
+    "origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true
+  },
+  {
+    "id": "lob", "path":"res://assets/audio/lob.wav", "category":"sound",
+    "size":[22050,6340],"frames":1,"directions":1,
+    "origin":"scripts/generate_cues.gd (Hz, samples)","licence":"Original procedural audio","placeholder":true
+  },
+  {
+    "id": "regent",
+    "path": "res://assets/regent.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_regent.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "umbra",
+    "path": "res://assets/audio/umbra.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "kiln",
+    "path": "res://assets/kiln.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_kiln.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "anvil",
+    "path": "res://assets/audio/anvil.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "brine",
+    "path": "res://assets/brine.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_brine.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "tideline",
+    "path": "res://assets/audio/tideline.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "bellower",
+    "path": "res://assets/bellower.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_bellower.gd from cast.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "bonebeat",
+    "path": "res://assets/audio/bonebeat.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "dusk",
+    "path": "res://assets/dusk.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_dusk.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "crosswind",
+    "path": "res://assets/audio/crosswind.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "titan",
+    "path": "res://assets/titan.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_titan.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "thunderhead",
+    "path": "res://assets/audio/thunderhead.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "blight",
+    "path": "res://assets/blight.png",
+    "category": "character","size": [1256,314],"frames": 4,"directions": 2,
+    "origin": "scripts/forge_blight.gd from rivals.png","licence": "Derived from user supplied art","placeholder": true
+  },
+  {
+    "id": "nightbloom",
+    "path": "res://assets/audio/nightbloom.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "ashfall",
+    "path": "res://assets/audio/ashfall.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "undertow",
+    "path": "res://assets/audio/undertow.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "footfall",
+    "path": "res://assets/audio/footfall.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "eclipse",
+    "path": "res://assets/audio/eclipse.wav",
+    "category": "sound","size": [22050,176400],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "shatter",
+    "path": "res://assets/audio/shatter.wav",
+    "category": "sound","size": [22050,12128],"frames": 1,"directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)","licence": "Original procedural audio","placeholder": true
+  },
+  {
+    "id": "roar",
+    "path": "res://assets/audio/roar.wav",
+    "category": "sound","size": [22050,36124],"frames": 1,"directions": 1,
+    "origin": "User supplied (audio)","licence": "User supplied, rights not independently verified","placeholder": false
+  },
+  {
+    "id": "clack",
+    "path": "res://assets/audio/clack.wav",
+    "category": "sound",
+    "size": [
+      22050,
+      5071
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)",
+    "licence": "Original procedural audio",
+    "placeholder": true
+  },
+  {
+    "id": "hiss",
+    "path": "res://assets/audio/hiss.wav",
+    "category": "sound",
+    "size": [
+      22050,
+      7938
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)",
+    "licence": "Original procedural audio",
+    "placeholder": true
+  },
+  {
+    "id": "rise",
+    "path": "res://assets/audio/rise.wav",
+    "category": "sound",
+    "size": [
+      22050,
+      7717
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/generate_cues.gd (Hz, samples)",
+    "licence": "Original procedural audio",
+    "placeholder": true
+  },
+  {
+    "id": "rivals",
+    "path": "res://assets/rivals.png",
+    "category": "character",
+    "size": [1256,942],
+    "frames": 12,
+    "directions": 2,
+    "origin": "scripts/prepare_oasis.gd -- --rivals (pixels)",
+    "variants": {"fin":6},
+    "licence": "Derived from user supplied art",
+    "placeholder": false
+  },
+  {
+    "id": "cast",
+    "path": "res://assets/cast.png",
+    "category": "character",
+    "size": [
+      1256,
+      1570
+    ],
+    "frames": 20,
+    "directions": 4,
+    "origin": "scripts/prepare_oasis.gd (pixels)",
+    "variants": {"corrupt":1},
+    "licence": "Derived from user supplied art",
+    "placeholder": false
+  },
+  {
+    "id": "palm",
+    "path": "res://assets/palm.png",
+    "category": "environment",
+    "size": [
+      158,
+      141
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/prepare_oasis.gd (pixels)",
+    "variants": {"corrupt":1},
+    "licence": "Derived from user supplied art",
+    "placeholder": false
+  },
+  {
+    "id": "falloff",
+    "path": "res://assets/falloff.png",
+    "category": "effect",
+    "size": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/prepare_oasis.gd (pixels)",
+    "variants": {"corrupt":1},
+    "licence": "Original procedural art",
+    "placeholder": false
+  },
+  {
+    "id": "theme",
+    "path": "res://assets/sunscar_theme.tres",
+    "category": "ui",
+    "size": 613,
+    "frames": 1,
+    "directions": 1,
+    "origin": "Project Theme (bytes)",
+    "licence": "Original",
+    "placeholder": false
+  },
+  {
+    "id":"club","path":"res://assets/club.png","category":"weapon","size":[1200,400],
+    "frames":1,"directions":1,"origin":"scripts/forge_gear.gd (pixels)","licence":"Original","placeholder":false
+  },
+  {
+    "id":"twins","path":"res://assets/twins.png","category":"weapon","size":[1200,400],
+    "frames":1,"directions":1,"origin":"scripts/forge_gear.gd (pixels)","licence":"Original","placeholder":false
+  },
+  {
+    "id":"sling","path":"res://assets/sling.png","category":"weapon","size":[1200,400],
+    "frames":1,"directions":1,"origin":"scripts/forge_gear.gd (pixels)","licence":"Original","placeholder":false
+  },
+  {
+    "id": "spear",
+    "path": "res://assets/flint_spear.png",
+    "category": "weapon",
+    "size": [1200,144],
+    "frames": 1,
+    "directions": 1,
+    "origin": "scripts/forge_spear.gd (pixels)",
+    "licence": "Original",
+    "placeholder": false
+  },
+  {"id":"sword","path":"res://assets/sword.png","category":"weapon","size":[1200,400],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"ruin_block","path":"res://assets/ruin_block.png","category":"environment","size":[384,296],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"cracked_wall","path":"res://assets/cracked_wall.png","category":"environment","size":[384,314],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"spike_rock","path":"res://assets/spike_rock.png","category":"environment","size":[384,358],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"camp_bg","path":"res://assets/camp_bg.png","category":"environment","size":[638,404],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
+  {"id":"hare_warden","path":"res://assets/hare_warden.png","category":"character","size":[1256,314],"frames":4,"directions":2,"origin":"2D sprite generated from user reference","licence":"Original project art","placeholder":false}
+]

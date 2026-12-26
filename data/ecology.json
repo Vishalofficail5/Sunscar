@@ -1,0 +1,30 @@
+{
+  "encounters":[
+    {"name":"Bone Stampede","advice":"Bait the charge through the herd. Leave the sand ring.","members":[
+      {"species":"Cinderjaw","at":[1140,32],"health":245},
+      {"species":"Stonehorn","at":[850,81],"name":"Grazer","grazer":true,"health":148,"size":183},
+      {"species":"Dunefin","at":[783,-228]}]},
+    {"name":"Redcrest Pack","advice":"Drop the Alpha to scatter the pack. Blood draws them in.","members":[
+      {"species":"Redcrest","name":"Alpha","at":[941,55],"alpha":true,"size":210,"health":206},
+      {"species":"Redcrest","name":"Scavenger","at":[753,281],"scavenger":true,"flank":1,"size":138,"health":88,"first_delay":60},
+      {"species":"Redcrest","name":"Scavenger","at":[790,-199],"scavenger":true,"flank":-1,"size":138,"health":88,"first_delay":86},
+      {"species":"Frillmaw","at":[1250,-65],"health":154,"first_delay":96}]},
+    {"name":"Blood Trial","late":true,"advice":"Late hunt. Vary attacks, evade blasts and watch for rivals.","members":[
+      {"species":"Cinderjaw","at":[1105,72],"name":"Emberlord","flags":["fast","armored","explosive"]},
+      {"species":"Dunefin","at":[842,313],"flags":["fast"],"first_delay":91}]}
+  ],
+  "species":[
+    {"name":"Dunefin","pose":6,"art":"fin","size":161,"health":145,"speed":146,"body":58,"poise":80,
+     "first_delay":70,"variance":6,"recovery":73,"stun":38,"rise_lead":22,"advice":"Leave the marked sand before it erupts. Attack on emergence.",
+     "attack":{"kind":"erupt","range":850,"windup":62,"travel":0,"radius":133,"damage":31}},
+    {"name":"Rival Hunter","pose":1,"art":"corrupt","size":160,"health":188,"speed":248,"body":59,"poise":92,
+     "first_delay":28,"variance":3,"recovery":47,"stun":34,"rise_lead":13,"advice":"Wait for the violet parry to fade. Dodge the three strikes.",
+     "attack":{"kind":"combo","range":169,"radius":94,"windup":24,"travel":0,"damage":17,"hits":3,"parry":17,"dodge":13,"stride":10,"lunge":110}}
+  ],
+  "pack":{"scatter":100,"flank":220,"spacing":26,"frenzy":1.46,"rage":108},
+  "scent":{"trail":114,"interval":10,"life":154,"range":382},
+  "elite":{"speed":1.35,"armor":{"arc":156,"fraction":0.32},"blast":{"delay":60,"radius":165,"damage":37}},
+  "adapt":{"after":3,"guard":80,"boss_phase":3},
+  "invasion":{"seed_offset":2,"chance":0.35,"delay":300,"at":[1240,-122],"species":"Rival Hunter"},
+  "ram_damage":86
+}

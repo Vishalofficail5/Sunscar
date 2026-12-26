@@ -1,0 +1,60 @@
+{
+  "weapons":[
+    {"id":"spear","name":"Spear","art":"spear","cue":"thrust","stance":"balanced","length":178,"grip":0.26,
+     "pace":"Balanced","skill":"Pin and retrieve","tip":"Throw at a wall with T. Dash to rip the spear out.","ability":{"kind":"pin"}},
+    {"id":"club","name":"Obsidian Club","art":"club","cue":"crush","stance":"braced","length":147,"grip":0.20,
+     "unlock_boss":"dusk_talon","locked":"Defeat Dusk Talon to unlock.",
+     "pace":"Heavy","skill":"Fault line","tip":"Charge a slam to shatter armor and send out a shockwave.",
+     "ability":{"kind":"slam","reach":98,"radius":162,"poise":88},
+     "timing":{"combo_window":62,"charge_ticks":38,"charge_speed":0.39,"recovery_speed":0.46,
+      "moves":[
+       {"name":"Cleave","windup":9,"recovery":18,"reach":151,"arc":109,"damage":36,"poise":33,"push":14,"weight":0.55},
+       {"name":"Backhand","windup":11,"recovery":19,"reach":165,"arc":134,"damage":43,"poise":39,"push":24,"weight":0.71},
+       {"name":"Quake","windup":14,"recovery":27,"reach":175,"arc":216,"damage":57,"poise":59,"push":156,"weight":1}],
+      "heavy":{"name":"Fault line","recovery":28,"reach":170,"arc":160,"damage":96,"poise":88,"push":106,"weight":1},
+      "spin":{"name":"Hammer spin","windup":8,"reach":154,"arc":360,"damage":23,"poise":25,"push":38,"weight":0.76},
+      "counter":{"name":"Skull crack","windup":8,"recovery":20,"reach":190,"approach":200,"arc":140,"damage":109,"poise":72,"push":135,"weight":1}}},
+    {"id":"twins","name":"Flint Twin-Blades","art":"twins","cue":"slice","stance":"crossed","length":86,"grip":0.19,
+     "unlock_boss":"bone_bellower","locked":"Defeat Bone Bellower to unlock.",
+     "pace":"Fast","skill":"Open wounds","tip":"Stack bleed with cuts. Dodge to refresh your spin.",
+     "ability":{"kind":"bleed","cap":5,"interval":24,"duration":120,"damage":2},
+     "timing":{"combo_window":31,"charge_ticks":19,"charge_speed":0.82,"recovery_speed":0.91,
+      "moves":[
+       {"name":"Fang","windup":2,"recovery":6,"reach":137,"arc":83,"damage":11,"poise":6,"push":2,"weight":0.05},
+       {"name":"Crosscut","windup":2,"recovery":7,"reach":141,"arc":108,"damage":13,"poise":7,"push":4,"weight":0.1},
+       {"name":"Flurry","windup":3,"recovery":9,"reach":146,"arc":181,"damage":20,"poise":12,"push":59,"weight":0.36}],
+      "heavy":{"name":"Rend","recovery":12,"reach":161,"arc":140,"damage":43,"poise":26,"push":18,"weight":0.64},
+      "spin":{"name":"Blade dance","windup":4,"reach":142,"arc":360,"damage":19,"poise":10,"push":5,"weight":0.32},
+      "counter":{"name":"Sever","windup":3,"recovery":10,"reach":159,"approach":218,"arc":145,"damage":71,"poise":32,"push":34,"weight":0.7}}},
+    {"id":"sling","name":"Bone Sling-Staff","art":"sling","cue":"lob","stance":"raised","length":161,"grip":0.30,
+     "unlock_boss":"brineback","locked":"Defeat Brineback to unlock.",
+     "pace":"Mid-range","skill":"Firestones","tip":"Aim at the ground. Lob firestones into tar to ignite it.",
+     "ability":{"kind":"lob","radius":94,"blast":139,"flight":18,"burn":176,"interval":24,"damage":13},
+     "timing":{"combo_window":54,"charge_ticks":32,"charge_speed":0.62,"recovery_speed":0.72,
+      "moves":[
+       {"name":"Spark","windup":6,"recovery":16,"reach":439,"arc":35,"damage":24,"poise":11,"push":10,"weight":0.29},
+       {"name":"Kindle","windup":7,"recovery":15,"reach":457,"arc":35,"damage":26,"poise":13,"push":15,"weight":0.35},
+       {"name":"Firefall","windup":9,"recovery":21,"reach":484,"arc":40,"damage":39,"poise":18,"push":70,"weight":0.54}],
+      "heavy":{"name":"Comet","recovery":25,"reach":568,"arc":40,"damage":68,"poise":35,"push":79,"weight":0.88},
+      "spin":{"name":"Staff wheel","windup":6,"reach":146,"arc":360,"damage":15,"poise":12,"push":25,"weight":0.4},
+      "counter":{"name":"Bone strike","windup":6,"recovery":16,"reach":187,"approach":211,"arc":126,"damage":76,"poise":36,"push":73,"weight":0.7}}},
+    {"id":"sword","name":"Ashen Greatsword","art":"sword","cue":"crush","stance":"swept","length":192,"grip":0.22,
+     "unlock_boss":"kilnfang","locked":"Defeat Kilnfang to unlock.",
+     "pace":"Heavy","skill":"Crimson cleave","tip":"Wide sweeping blade with strong reach and armor-piercing heavy slash.",
+     "ability":{"kind":"slash"},
+     "timing":{"combo_window":56,"charge_ticks":30,"charge_speed":0.52,"recovery_speed":0.58,
+      "moves":[
+       {"name":"Sweep","windup":6,"recovery":14,"reach":178,"arc":130,"damage":34,"poise":26,"push":22,"weight":0.48},
+       {"name":"Backcut","windup":7,"recovery":15,"reach":186,"arc":145,"damage":40,"poise":30,"push":28,"weight":0.58},
+       {"name":"Rend","windup":10,"recovery":21,"reach":198,"arc":200,"damage":54,"poise":44,"push":120,"weight":0.9}],
+      "heavy":{"name":"Crimson cleave","recovery":23,"reach":210,"arc":175,"damage":92,"poise":72,"push":98,"weight":0.96},
+      "spin":{"name":"Blade wheel","windup":6,"reach":174,"arc":360,"damage":25,"poise":22,"push":32,"weight":0.66},
+      "counter":{"name":"Severance","windup":6,"recovery":16,"reach":212,"approach":210,"arc":155,"damage":106,"poise":60,"push":118,"weight":0.95}}}
+  ],
+  "styles":[
+    {"id":"sunfang","name":"Sunfang","color":"ffbe58","tip":"Charged attacks launch a bone blade that cuts on its return.","speed":18,"range":344,"radius":42,"damage":13},
+    {"id":"riptide","name":"Riptide","color":"71e7d2","tip":"Dodge to leave a spirit that thrusts where you aimed.","delay":9,"duration":22,"reach":232,"radius":61,"damage":28},
+    {"id":"stonehide","name":"Stonehide","color":"c2bef4","tip":"Parrying halves incoming damage for four seconds.","duration":240,"fraction":0.5,"unlock":"parry","locked":"Parry a melee attack in a hunt to unlock."},
+    {"id":"emberbrand","name":"Emberbrand","color":"ff9267","tip":"Spinning leaves a burning trail that ignites tar.","duration":114,"radius":54,"interval":23,"damage":9,"unlock":"win","locked":"Win a hunt to unlock."}
+  ]
+}

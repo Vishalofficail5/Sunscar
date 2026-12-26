@@ -1,0 +1,6 @@
+DESIGN.md -text
+*.gd text eol=lf
+*.ps1 text eol=lf
+*.png binary
+*.tres text eol=lf
+*.wav binary

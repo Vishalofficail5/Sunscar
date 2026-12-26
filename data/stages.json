@@ -1,0 +1,43 @@
+{
+  "bosses":["dusk_talon","bone_bellower","brineback","kilnfang","matriarch","leviathan","cinderwing","blight_stalker","skybreaker_titan","sun_eater","void_regent"],
+  "hard":{"health":1.42,"speed":1.2,"poise":1.45,"damage":1.32,"rest":0.68},
+  "difficulty_overrides":{
+    "dusk_talon":{"health":1.0,"speed":1.0,"poise":1.0,"damage":0.9,"rest":1.1}
+  },
+  "heal":{"key":"H","capacity":3,"drop":1,"boss_refill":3,"fraction":0.35,"ticks":48},
+  "ally":{"name":"Harewarden","atlas":"hare_warden","offset":[-135,90],"size":168,"speed":250,"attack_range":190,"leash_range":360,"windup_ticks":24,"slash_ticks":16,"recover_ticks":44,"stagger_ticks":18,"damage":26,"poise_damage":18},
+  "passes":{
+    "bone_bellower":{"name":"Rib Narrows","art":"ribfall","theme":"ribs","colors":["fff0ca","442336","d67a45","ffe0a2"],"curve":[0,-90,-245,-160,30,180,90,-65,-130],"widths":[275,230,162,212,292,230,174,246,284]},
+    "brineback":{"name":"Reef Run","art":"tangle","theme":"reef","colors":["c0ffec","064761","14b2aa","81ffda"],"curve":[0,155,265,60,-125,-225,-20,135,50],"widths":[320,236,300,192,270,176,299,215,278],"falls":[2200,-140],"shrine":[3770,-54],"spawns":[[741,-59],[1474,12],[1975,83],[2708,-47],[3441,24]]},
+    "kilnfang":{"name":"Kiln Steps","art":"cinder","theme":"kiln","colors":["ffcb93","8d2118","ff7626","ffd24b"],"curve":[0,-180,-185,-35,-40,-215,-220,-80,-85],"widths":[296,175,270,171,290,176,260,180,255],"falls":[2265,-155],"shrine":[3810,54],"spawns":[[640,-18],[1373,53],[2106,-77],[2607,-6],[3340,65]]},
+    "matriarch":{"name":"Horn Divide","art":"ribfall","theme":"horns","colors":["ffba87","301827","9b5346","f7b35e"],"curve":[0,50,245,95,-135,65,220,35,-155],"widths":[330,310,226,174,277,180,237,311,311],"falls":[2135,-170],"shrine":[3850,-54],"spawns":[[771,23],[1272,94],[2005,-36],[2738,35],[3471,-95]]},
+    "leviathan":{"name":"Mire Channel","art":"tangle","theme":"mire","colors":["a4daba","102f38","377567","b8ed64"],"curve":[0,-210,-75,155,206,25,-175,-100,80],"widths":[224,319,183,304,308,194,322,202,270],"falls":[2200,-125],"shrine":[3890,54],"spawns":[[670,64],[1403,-66],[2136,5],[2637,76],[3370,-54]]},
+    "cinderwing":{"name":"Ember Ridge","art":"cinder","theme":"wing","colors":["ff9874","300f29","e04232","ffab54"],"curve":[0,150,30,-180,-300,-140,40,220,100],"widths":[261,193,160,239,314,228,163,183,271],"falls":[2265,-140],"shrine":[3730,-54],"spawns":[[801,-96],[1302,-25],[2035,46],[2768,-84],[3269,-13]]},
+    "blight_stalker":{"name":"Spore Trail","art":"canopy","theme":"grove","colors":["d2f898","192839","4d8743","d7ff78"],"curve":[0,-70,115,220,0,-220,-115,85,10],"widths":[242,184,267,206,300,222,290,185,260],"falls":[2135,-155],"shrine":[3770,54],"spawns":[[700,-55],[1433,16],[1934,87],[2667,-43],[3400,28]]},
+    "skybreaker_titan":{"name":"Storm Spine","art":"stormpeak","theme":"storm","colors":["c6daff","1c2750","536eaf","a6f4ff"],"curve":[0,-200,-325,-120,90,-105,-280,-85,125],"widths":[305,175,151,230,255,218,152,190,274],"falls":[2200,-170],"shrine":[3810,-54],"spawns":[[831,-14],[1332,57],[2065,-73],[2798,-2],[3299,69]]},
+    "sun_eater":{"name":"Sunscar Dunes","art":"arena","theme":"sun","colors":["fff1ce","08607d","19b7b7","ffe383"],"curve":[0,95,185,210,50,-150,-236,-166,0],"widths":[338,295,326,267,331,260,320,301,340],"falls":[2265,-125],"shrine":[3850,54],"spawns":[[730,27],[1463,98],[1964,-32],[2697,39],[3430,-91]]},
+    "void_regent":{"name":"Starless Rift","art":"arena","theme":"void","colors":["9b88ed","100d28","573888","d6aaff"],"curve":[0,-205,0,205,0,-205,0,205,0],"widths":[290,165,234,165,310,165,234,165,290],"falls":[2135,-140],"shrine":[3890,-54],"spawns":[[629,68],[1362,-62],[2095,9],[2596,80],[3329,-50]]}
+  },
+  "runners":{
+    "bone_bellower":{"name":"Ribclaw","species":"Redcrest","tint":"fff0c8","size":130,"body":44,"speed":230,"pattern":[{"kind":"pounce","range":205,"windup":22,"radius":83,"damage":14,"travel":10,"height":62},{"kind":"gore","range":128,"windup":19,"radius":80,"damage":15,"travel":0}]},
+    "brineback":{"name":"Reef Spitter","species":"Frillmaw","tint":"6dffff","size":138,"body":47,"speed":183,"pattern":[{"kind":"spit","range":420,"windup":30,"radius":28,"damage":12,"travel":0},{"kind":"gore","range":128,"windup":23,"radius":91,"damage":15,"travel":0}],"shot_speed":395,"shot_radius":28},
+    "kilnfang":{"name":"Kiln Ram","species":"Cinderjaw","tint":"ff9960","size":154,"body":52,"speed":190,"pattern":[{"kind":"charge","range":370,"windup":33,"radius":53,"damage":16,"travel":22,"distance":418}]},
+    "matriarch":{"name":"Horn Guard","species":"Stonehorn","tint":"ffdb90","size":151,"body":51,"speed":188,"pattern":[{"kind":"gore","range":128,"windup":29,"radius":115,"damage":15,"travel":0},{"kind":"charge","range":270,"windup":27,"radius":53,"damage":16,"travel":18,"distance":305}]},
+    "leviathan":{"name":"Mire Lurker","species":"Dunefin","tint":"77dbac","size":147,"body":50,"speed":172,"pattern":[{"kind":"erupt","range":335,"windup":40,"radius":108,"damage":17,"travel":0},{"kind":"gore","range":128,"windup":20,"radius":90,"damage":15,"travel":0}]},
+    "cinderwing":{"name":"Ember Kite","species":"Redcrest","tint":"ff8060","size":123,"body":42,"speed":252,"pattern":[{"kind":"pounce","range":318,"windup":26,"radius":88,"damage":14,"travel":18,"height":119,"rest":7},{"kind":"pounce","range":202,"windup":18,"radius":70,"damage":12,"travel":8,"height":42}]},
+    "blight_stalker":{"name":"Sporeback","species":"Frillmaw","tint":"ceff68","size":145,"body":49,"speed":165,"pattern":[{"kind":"spit","range":420,"windup":36,"radius":28,"damage":12,"travel":0,"rest":12},{"kind":"spit","range":420,"windup":20,"radius":28,"damage":12,"travel":0},{"kind":"erupt","range":335,"windup":42,"radius":96,"damage":17,"travel":0}],"shot_speed":290,"shot_radius":28},
+    "skybreaker_titan":{"name":"Storm Fang","species":"Cinderjaw","tint":"8cd9ff","size":150,"body":51,"speed":228,"pattern":[{"kind":"charge","range":340,"windup":25,"radius":53,"damage":16,"travel":14,"distance":385},{"kind":"pounce","range":288,"windup":24,"radius":94,"damage":15,"travel":12,"height":78}]},
+    "sun_eater":{"name":"Suncrest","species":"Stonehorn","tint":"ffca55","size":157,"body":53,"speed":202,"pattern":[{"kind":"gore","range":128,"windup":32,"radius":118,"damage":15,"travel":0},{"kind":"pounce","range":265,"windup":27,"radius":108,"damage":17,"travel":16,"height":64}]},
+    "void_regent":{"name":"Rift Stalker","species":"Redcrest","tint":"da9aff","size":138,"body":47,"speed":233,"pattern":[{"kind":"erupt","range":335,"windup":38,"radius":95,"damage":17,"travel":0},{"kind":"charge","range":288,"windup":28,"radius":53,"damage":16,"travel":17,"distance":348},{"kind":"pounce","range":275,"windup":24,"radius":90,"damage":16,"travel":13,"height":90}]}
+  },
+  "path":{
+    "start":[180,0],"end":4400,"segment":550,
+    "falls":[2200,-160],"water_radius":83,"restore":0.5,
+    "shrine":[3860,0],"touch":95,"gate":[4330,0],"exit_radius":110,
+    "camera":[690,475],"zoom":1.12,
+    "spawns":[[710,-90],[1360,100],[1920,0],[2830,-95],[3370,85]],
+    "patrol":105,"pace":75,"detect":460,
+    "mini":{"health":42,"poise":80,"first_delay":9,"variance":3,"recovery":36,"rise_lead":12},
+    "min_damage":14,"max_damage":21
+  }
+}

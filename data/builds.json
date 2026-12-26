@@ -1,0 +1,135 @@
+{
+  "capacity": 6,
+  "upgrade_cost": 2,
+  "spirit": [
+    "fire",
+    "mountain",
+    "river",
+    "fire",
+    "river",
+    "sky",
+    "sky"
+  ],
+  "relics": {
+    "fire": {"name": "Ember Spirit","rarity": "Spirit","tags": ["fire","heavy"],"trigger": "heavy","effect": "ignite","amount": 20,"text": "Charged hits light a fire pool under the target.","icon": "flame"},
+    "mountain": {"name": "Granite Spirit","rarity": "Spirit","tags": ["mountain","parry"],"trigger": "parry","effect": "quake","amount": 22,"text": "Parrying sends a shock wave through nearby foes.","icon": "mountain"},
+    "river": {"name": "Current Spirit","rarity": "Spirit","tags": ["river","dodge"],"trigger": "dodge","effect": "current","amount": 84,"text": "Dodges leave slowing pools in your wake.","icon": "wave"},
+    "sky": {"name": "Tempest Spirit","rarity": "Spirit","tags": ["storm","lightning"],"trigger": "strike","effect": "arc","amount": 25,"text": "Every third strike chains lightning to nearby foes.","icon": "bolt"},
+    "mirror": {"name": "Mirror Scale","rarity": "Rare","tags": ["parry","spin"],"trigger": "parry","effect": "reset_spin","amount": 1,"text": "A successful parry immediately readies your next spin.","icon": "scale"},
+    "slip": {"name": "Raptor Spur","rarity": "Rare","tags": ["dodge","heavy"],"trigger": "heavy","effect": "reset_dodge","amount": 1,"text": "Land a charged hit to recover your dodge.","icon": "claw"},
+    "coal": {"name": "Coal Heart","rarity": "Rare","tags": ["fire","dodge"],"trigger": "dodge","effect": "cinders","amount": 14,"text": "Leave a burning patch where your dodge starts.","icon": "flame"},
+    "fork": {"name": "Forked Horn","rarity": "Epic","tags": ["parry","lightning"],"trigger": "parry","effect": "fork","amount": 32,"text": "Parries send lightning into the pack.","icon": "bolt"},
+    "hook": {"name": "Hooked Talon","rarity": "Rare","tags": ["spin","control"],"trigger": "spin","effect": "pull","amount": 65,"text": "A spin pulls nearby prey inward before it lands.","icon": "claw"},
+    "moss": {"name": "Briar Seed","rarity": "Epic","tags": ["heavy","root"],"trigger": "heavy","effect": "root","amount": 65,"text": "Charged attacks root grounded prey in place.","icon": "leaf"},
+    "echo": {"name": "Echo Drum","rarity": "Epic","tags": ["counter","wave"],"trigger": "counter","effect": "echo","amount": 38,"text": "A counter sends a second hit through nearby prey.","icon": "wave"},
+    "stone": {"name": "Shell of Dawn","rarity": "Rare","tags": ["execution","shield"],"trigger": "execute","effect": "shell","amount": 1,"text": "Executions grant one charge of protection.","icon": "scale"},
+    "fangs": {"name": "Flint Barb","rarity": "Rare","tags": ["strike","bleed"],"trigger": "strike","effect": "barb","amount": 9,"text": "Every third hit opens a bleeding wound.","icon": "drop"},
+    "wheel": {"name": "Sun Wheel","rarity": "Epic","tags": ["spin","fire"],"trigger": "spin","effect": "ring","amount": 18,"text": "Spinning leaves a ring of six short-lived fires.","icon": "sun"},
+    "idol": {"name": "Hollow Idol","rarity": "Cursed","tags": ["risk","strike"],"trigger": "strike","effect": "hollow","amount": 65,"text": "Deal 65% more direct damage. Take 60% more damage.","icon": "skull"},
+    "ash": {"name": "Idol of Ash","rarity": "Cursed","tags": ["risk","heavy"],"trigger": "heavy","effect": "sacrifice","amount": 76,"text": "Charged hits erupt for 76 damage but cost 8 HP. The cost can kill.","icon": "skull"}
+  },
+  "duos": [
+    {
+      "name": "Ash Lightning",
+      "requires": [
+        "fire",
+        "sky"
+      ],
+      "text": "A charged hit conducts lightning from its fire pool."
+    },
+    {
+      "name": "Mudslide Root",
+      "requires": [
+        "river",
+        "mountain"
+      ],
+      "text": "Enemies in your dodge pools become rooted."
+    }
+  ],
+  "masks": [
+    {
+      "name": "Bone Mask",
+      "id": "bone",
+      "feat": "Clear a regular hunt without damage.",
+      "text": "1 HP. Two shield charges regenerate one at a time. Double damage.",
+      "shield": 2,
+      "recharge": 360,
+      "power": 2
+    },
+    {
+      "name": "Hunter's Mask",
+      "id": "hunter",
+      "feat": "Parry or reflect twice in one hunt.",
+      "text": "No dodge immunity. Double parry window and counter damage.",
+      "parry": 2,
+      "counter": 2
+    }
+  ],
+  "vows": [
+    {
+      "id": "blood",
+      "name": "Blood Oath",
+      "text": "Enemies hit 35% harder. No healing. Earn 40% more points.",
+      "taken": 1.35,
+      "extra": 0.4
+    },
+    {
+      "id": "chase",
+      "name": "Wild Pursuit",
+      "text": "Predators move 30% faster. Earn 25% more points.",
+      "speed": 1.3,
+      "extra": 0.25
+    },
+    {
+      "id": "dusk",
+      "name": "Short Day",
+      "text": "Regular hunts lose 25% of their time. Earn 30% more points.",
+      "time": 0.75,
+      "extra": 0.3
+    }
+  ],
+  "tiers": [
+    {
+      "name": "I   /   Sun Lance",
+      "text": "The Apex opens with a new lunging attack."
+    },
+    {
+      "name": "II   /   Stormfall",
+      "text": "Lightning tracks you in regular and Apex hunts."
+    },
+    {
+      "name": "III   /   Solar Crown",
+      "text": "The Apex adds an eight-point blast in every phase."
+    }
+  ],
+  "ghost": {
+    "name": "Fallen Hunter",
+    "species": "Rival Hunter",
+    "at": [
+      1050,
+      40
+    ],
+    "health": 235,
+    "first_delay": 35,
+    "poise": 105,
+    "attack": {
+      "kind": "echo",
+      "range": 1570,
+      "radius": 102,
+      "windup": 34,
+      "travel": 0,
+      "damage": 23
+    }
+  },
+  "rules": {
+    "fire_radius": 89,
+    "fire_life": 134,
+    "pulse": 237,
+    "chain": 405,
+    "slow": 0.42,
+    "root": 73,
+    "bleed_time": 120,
+    "ash_cost": 8,
+    "idol_taken": 1.6
+  }
+}
