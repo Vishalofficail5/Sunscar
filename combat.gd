@@ -366,6 +366,8 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if not hunt or suspended:
 		return
+	if OS.has_feature("web") and (event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch) and event.pressed:
+		$Sound.unlock_web()
 	if settings.visible:
 		if settings.handle(event):
 			get_viewport().set_input_as_handled()

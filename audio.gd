@@ -13,6 +13,20 @@ const DEFAULT_SFX_DB := -5.0
 var jitter := {}
 var base_db := {}
 var rng := RandomNumberGenerator.new()
+var web_unlocked := false
+var last_mode := "menu"
+var last_layer := ""
+var last_phase := 0
+
+func unlock_web() -> void:
+	if web_unlocked or not OS.has_feature("web"):
+		return
+	web_unlocked = true
+	if voices.is_empty():
+		return
+	scene(last_mode)
+	if not last_layer.is_empty():
+		score(last_layer, last_phase)
 
 func _exit_tree() -> void:
 	# Let the mixer release queued PCM buffers before the tree unloads their streams.
@@ -40,6 +54,7 @@ func bed(key: String,db: float) -> void:
 		tween.tween_callback(sound.stop)
 
 func scene(mode: String) -> void:
+	last_mode = mode
 	last_tick = -1
 	bed("brook",-11 if mode=="menu" else -19)
 	bed("grove",-9 if mode=="menu" else -55)
@@ -81,21 +96,35 @@ func setup(resources: Dictionary, jitter_cfg := {}) -> void:
 			voice.bus = "Sunscar_ui"
 		if key in ["grove","drums","brook"]:
 			voice.bus = "Sunscar_environment" if key=="brook" else "Sunscar_music"
-			var bed_loop := voice.stream.duplicate() as AudioStreamWAV
-			bed_loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			bed_loop.loop_end = roundi(bed_loop.get_length()*bed_loop.mix_rate)
-			voice.stream = bed_loop
+			if not OS.has_feature("web"):
+				var bed_loop := voice.stream.duplicate() as AudioStreamWAV
+				bed_loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				bed_loop.loop_end = roundi(bed_loop.get_length()*bed_loop.mix_rate)
+				voice.stream = bed_loop
+			else:
+				var wav := voice.stream as AudioStreamWAV
+				if wav:
+					wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+					wav.loop_end = roundi(wav.get_length()*wav.mix_rate)
 		add_child(voice)
 		voices[key] = voice
 		if key in ["eclipse","footfall","undertow","ashfall","nightbloom","thunderhead","crosswind","bonebeat","tideline","anvil","umbra"]:
 			voice.bus = "Sunscar_music"
 			music = voice
-			var loop := voice.stream.duplicate() as AudioStreamWAV
-			loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			loop.loop_end = roundi(loop.get_length()*loop.mix_rate)
-			voice.stream = loop
+			if not OS.has_feature("web"):
+				var loop := voice.stream.duplicate() as AudioStreamWAV
+				loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				loop.loop_end = roundi(loop.get_length()*loop.mix_rate)
+				voice.stream = loop
+			else:
+				var bwav := voice.stream as AudioStreamWAV
+				if bwav:
+					bwav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+					bwav.loop_end = roundi(bwav.get_length()*bwav.mix_rate)
 
 func score(layer: String, phase := 0) -> void:
+	last_layer = layer
+	last_phase = phase
 	if fade:
 		fade.kill()
 	if layer == "":

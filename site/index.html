@@ -104,6 +104,21 @@
       line-height: 1.45;
       text-align: center;
     }
+    .sound-pill {
+      position: fixed;
+      left: 12px;
+      bottom: 10px;
+      z-index: 20;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(245, 146, 56, 0.65);
+      background: rgba(28, 16, 36, 0.88);
+      color: #ffe194;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
     .corner-link {
       position: fixed;
       right: 12px;
@@ -141,11 +156,19 @@
     <div id="notice"></div>
   </div>
 
+  <button class="sound-pill" id="sound-pill" type="button">Click to Enable Sound</button>
   <a class="corner-link" href="./about.html" title="Boss roster, HD video & Windows download">Info &amp; Windows Download</a>
 
   <script>
-    // Cap WebGL2 HiDPI backing-store resolution at 1x for smooth 60 FPS on Retina/150%/200% laptop screens.
     (function () {
+      // 1. Strip any stale hash (e.g. #paths, #bosses) from the URL bar cleanly.
+      if (window.location.hash) {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (_) {}
+      }
+
+      // 2. Cap WebGL2 HiDPI backing-store resolution at 1x for smooth 60 FPS on laptop/Retina screens.
       try {
         const realDpr = window.devicePixelRatio || 1;
         if (realDpr > 1) {
@@ -155,7 +178,50 @@
           });
         }
       } catch (_) {}
-      // Prevent arrow keys / Space from scrolling the host page while playing.
+
+      // 3. Track every Web Audio AudioContext Godot creates and unlock on the first real user gesture.
+      const contexts = [];
+      const pill = document.getElementById('sound-pill');
+      function updatePill() {
+        const blocked = contexts.some(function (c) { return c && c.state !== 'running'; });
+        pill.style.display = blocked ? 'block' : 'none';
+      }
+      function patchAudioContext(name) {
+        const Native = window[name];
+        if (!Native) { return; }
+        const Wrapped = function () {
+          const ctx = new (Function.prototype.bind.apply(Native, [null].concat(Array.prototype.slice.call(arguments))))();
+          contexts.push(ctx);
+          ctx.addEventListener('statechange', updatePill);
+          updatePill();
+          return ctx;
+        };
+        Wrapped.prototype = Native.prototype;
+        Object.setPrototypeOf(Wrapped, Native);
+        window[name] = Wrapped;
+      }
+      try {
+        patchAudioContext('AudioContext');
+        patchAudioContext('webkitAudioContext');
+      } catch (_) {}
+
+      function resumeAllAudio() {
+        contexts.forEach(function (ctx) {
+          if (ctx && ctx.state !== 'running') {
+            ctx.resume().then(updatePill).catch(function () {});
+          }
+        });
+      }
+      ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, resumeAllAudio, { capture: true, passive: true });
+      });
+      pill.addEventListener('click', function () {
+        resumeAllAudio();
+        const canvas = document.getElementById('canvas');
+        if (canvas) { canvas.focus(); }
+      });
+
+      // 4. Prevent arrow keys / Space from scrolling while playing.
       window.addEventListener('keydown', function (e) {
         if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.code) !== -1) {
           e.preventDefault();
@@ -172,7 +238,7 @@
       ensureCrossOriginIsolationHeaders: false,
       executable: './play/index',
       experimentalVK: false,
-      fileSizes: { 'index.pck': 22305552, 'index.wasm': 38034280 },
+      fileSizes: { 'index.pck': 22306512, 'index.wasm': 38034280 },
       focusCanvas: true,
       gdextensionLibs: [],
       godotPoolSize: 4
