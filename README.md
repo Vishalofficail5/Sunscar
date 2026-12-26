@@ -1,5 +1,6 @@
 # Sunscar for Windows x64
 
+**Play in browser:** https://sunscar.vercel.app/
 **Direct download (Windows x64):** [Sunscar-Windows-x64.zip](https://github.com/Vishalofficail5/Sunscar/releases/latest/download/Sunscar-Windows-x64.zip)
 
 Extract the entire ZIP into a writable folder. Keep Sunscar.exe and Sunscar.pck
@@ -14,9 +15,11 @@ Use F1 for settings and key bindings.
 
 Defeat Dusk Talon, then follow the pass right to the next gate. Each of the
 ten passes has its own terrain and five runners that drop one healing material each.
-Carry up to three. Press H while idle to heal 35% over 0.8 seconds. You can
-take damage during the heal. The waterfall restores 50% once per attempt.
-Touch the shrine before the gate to respawn there after death.
+Carry up to three (bosses grant at least two on entry and refill to three on kill).
+Press H to heal 35% instantly. The waterfall restores 50% once per attempt.
+Touch the shrine before the gate to restore 100% HP, save a checkpoint, and press E
+to open the Shrine Weapon Forge (upgrade weapon damage by +15% using 2 Dinosaur Teeth;
+bosses drop a random 1–5 teeth and grant +25 max HP up to 300).
 Death resets enemies, water and supplies. Each new pass starts with a fresh shrine.
 The run goes through Dusk Talon, Bone Bellower, Brineback, Kilnfang,
 Twin-Horn Matriarch, Mire Leviathan, Cinderwing, Blight Stalker,
