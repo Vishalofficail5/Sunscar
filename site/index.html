@@ -156,7 +156,6 @@
     <div id="notice"></div>
   </div>
 
-  <button class="sound-pill" id="sound-pill" type="button">Click to Enable Sound</button>
   <a class="corner-link" href="./about.html" title="Boss roster, HD video & Windows download">Info &amp; Windows Download</a>
 
   <script>
@@ -179,47 +178,11 @@
         }
       } catch (_) {}
 
-      // 3. Track every Web Audio AudioContext Godot creates and unlock on the first real user gesture.
-      const contexts = [];
-      const pill = document.getElementById('sound-pill');
-      function updatePill() {
-        const blocked = contexts.some(function (c) { return c && c.state !== 'running'; });
-        pill.style.display = blocked ? 'block' : 'none';
-      }
-      function patchAudioContext(name) {
-        const Native = window[name];
-        if (!Native) { return; }
-        const Wrapped = function () {
-          const ctx = new (Function.prototype.bind.apply(Native, [null].concat(Array.prototype.slice.call(arguments))))();
-          contexts.push(ctx);
-          ctx.addEventListener('statechange', updatePill);
-          updatePill();
-          return ctx;
-        };
-        Wrapped.prototype = Native.prototype;
-        Object.setPrototypeOf(Wrapped, Native);
-        window[name] = Wrapped;
-      }
-      try {
-        patchAudioContext('AudioContext');
-        patchAudioContext('webkitAudioContext');
-      } catch (_) {}
-
-      function resumeAllAudio() {
-        contexts.forEach(function (ctx) {
-          if (ctx && ctx.state !== 'running') {
-            ctx.resume().then(updatePill).catch(function () {});
-          }
-        });
-      }
-      ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
-        window.addEventListener(evt, resumeAllAudio, { capture: true, passive: true });
-      });
-      pill.addEventListener('click', function () {
-        resumeAllAudio();
+      // 3. Keep canvas focused on click/touch so Godot receives gestures and resumes audio natively.
+      window.addEventListener('pointerdown', function () {
         const canvas = document.getElementById('canvas');
-        if (canvas) { canvas.focus(); }
-      });
+        if (canvas && document.activeElement !== canvas) { canvas.focus(); }
+      }, { passive: true });
 
       // 4. Prevent arrow keys / Space from scrolling while playing.
       window.addEventListener('keydown', function (e) {
@@ -238,7 +201,7 @@
       ensureCrossOriginIsolationHeaders: false,
       executable: './play/index',
       experimentalVK: false,
-      fileSizes: { 'index.pck': 22306512, 'index.wasm': 38034280 },
+      fileSizes: { 'index.pck': 22735440, 'index.wasm': 38034280 },
       focusCanvas: true,
       gdextensionLibs: [],
       godotPoolSize: 4
