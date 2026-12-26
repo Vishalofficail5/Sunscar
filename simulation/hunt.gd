@@ -27,6 +27,8 @@ var ticks := 0
 const Stages = preload("res://simulation/stages.gd")
 const Ally = preload("res://simulation/ally.gd")
 var ally: Ally
+const Boons = preload("res://simulation/boons.gd")
+var boons: Boons
 var materials := 0
 var healing := 0
 var saved := false
@@ -103,6 +105,9 @@ func _init(config: Dictionary, hunt_seed: int, weapon := {}, style := {}) -> voi
 	if data.has("ally") and enemy:
 		var off: Array = data.ally.get("offset",[-135,90])
 		ally = Ally.new(data.ally,constrain(pos+pair(off)))
+	if data.has("boons"):
+		boons = Boons.new()
+		boons.import_ids(data.boons)
 	if powers and enemy.apex and "chase" in powers.vows:
 		enemy.apex.cfg = enemy.apex.cfg.duplicate(true)
 		enemy.apex.cfg.speed *= powers.cfg.vows[1].speed
@@ -193,6 +198,10 @@ func step(input: Dictionary) -> void:
 		cleared = enemy.hp <= 0
 	if ally:
 		ally.step(self)
+	if boons:
+		if markers.get("begin","") == "dodge":
+			boons.on_dodge(self)
+		boons.tick(self)
 	if training:
 		return
 	if powers:
@@ -333,6 +342,11 @@ func strike(damage: int, direction: Vector2, push: float, weight: float, label: 
 			damage = powers.damage(self,damage,label)
 		if data.has("debt"):
 			damage = roundi(damage*data.debt.power)
+		if boons:
+			damage = roundi(damage*boons.damage_multiplier())
+			if action == "counter":
+				damage = roundi(damage*boons.counter_multiplier())
+			strain = roundi(strain*boons.poise_multiplier())
 	var move_name := label
 	damage = advanced.modify(self,damage,direction,label)
 	if markers.has("armor"):
@@ -351,6 +365,10 @@ func strike(damage: int, direction: Vector2, push: float, weight: float, label: 
 		powers.hit(self,move_name)
 	if terrain:
 		terrain.conduct(self,enemy)
+	if boons:
+		var is_heavy: bool = move_name == str(spear.heavy.get("name",""))
+		var is_counter: bool = action == "counter" or move_name == "Execution"
+		boons.on_player_hit(self,enemy,last_move,is_heavy,is_counter)
 	advanced.drain(self,strain)
 	enemy.flash = int(data.feel.flash_ticks)
 	enemy.push = direction * push * (1.0 - float(data.feel.knock_decay))
@@ -399,6 +417,8 @@ func receive(damage: int, direction: Vector2, ranged: bool, hazard := false, pie
 		damage = ceili(damage*data.debt.taken)
 	if kit.armor:
 		damage = ceili(damage*kit.style.fraction)
+	if boons:
+		damage = maxi(1,roundi(damage*boons.incoming_multiplier()))
 	if ecology:
 		ecology.wound = int(ecology.rules.scent.trail)
 	if terrain:

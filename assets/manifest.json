@@ -336,5 +336,7 @@
   {"id":"cracked_wall","path":"res://assets/cracked_wall.png","category":"environment","size":[384,314],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
   {"id":"spike_rock","path":"res://assets/spike_rock.png","category":"environment","size":[384,358],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
   {"id":"camp_bg","path":"res://assets/camp_bg.png","category":"environment","size":[638,404],"frames":1,"directions":1,"origin":"User supplied (pixels)","licence":"User supplied, rights not independently verified","placeholder":false},
-  {"id":"hare_warden","path":"res://assets/hare_warden.png","category":"character","size":[1256,314],"frames":4,"directions":2,"origin":"2D sprite generated from user reference","licence":"Original project art","placeholder":false}
+  {"id":"hare_warden","path":"res://assets/hare_warden.png","category":"character","size":[1256,314],"frames":4,"directions":2,"origin":"2D sprite generated from user reference","licence":"Original project art","placeholder":false},
+  {"id":"boss_gate","path":"res://assets/boss_gate.png","category":"environment","size":[461,480],"frames":1,"directions":1,"origin":"2D sprite generated from user reference","licence":"Original project art","placeholder":false},
+  {"id":"shrine","path":"res://assets/shrine.png","category":"environment","size":[230,280],"frames":1,"directions":1,"origin":"2D sprite generated for Sunscar","licence":"Original project art","placeholder":false}
 ]

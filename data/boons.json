@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "fx": {
+    "default_color": "ffe2a0",
+    "badge_prefix": "POWERS: ",
+    "badge_sep": " · ",
+    "flash_ticks": 3,
+    "default_burst_ticks": 18,
+    "dot_burst_ticks": 12,
+    "dot_burst_radius": 44,
+    "flame_hit_ticks": 12,
+    "flame_hit_radius": 48,
+    "venom_hit_ticks": 14,
+    "venom_hit_radius": 42,
+    "arc_hit_radius": 52,
+    "chain_max_jumps": 3,
+    "siphon_radius": 68
+  },
+  "boons": {
+    "flame_edge": {
+      "id": "flame_edge",
+      "boss_id": "dusk_talon",
+      "name": "Flame Edge",
+      "color": "ff6b2b",
+      "icon": "FLAME",
+      "aura": "flame",
+      "summary": "Hits ignite enemies with burning damage over time.",
+      "burn": {
+        "damage": 6,
+        "interval": 24,
+        "duration": 120
+      }
+    },
+    "bone_shatter": {
+      "id": "bone_shatter",
+      "boss_id": "bone_bellower",
+      "name": "Bone Shatter",
+      "color": "f5e2b5",
+      "icon": "CRUSH",
+      "summary": "+25% poise damage and shock bursts on heavy or counter hits.",
+      "poise_mult": 1.25,
+      "shock": {
+        "damage": 14,
+        "radius": 135,
+        "burst_ticks": 20
+      }
+    },
+    "storm_arc": {
+      "id": "storm_arc",
+      "boss_id": "brineback",
+      "name": "Storm Arc",
+      "color": "5aeaff",
+      "icon": "BOLT",
+      "aura": "storm",
+      "summary": "Hits zap targets and nearby foes with chain lightning.",
+      "arc": {
+        "damage": 10,
+        "radius": 220,
+        "cooldown": 36,
+        "burst_ticks": 14
+      }
+    },
+    "ember_nova": {
+      "id": "ember_nova",
+      "boss_id": "kilnfang",
+      "name": "Ember Nova",
+      "color": "ff9a2e",
+      "icon": "NOVA",
+      "summary": "Every 3rd combo hit erupts in a fire ring.",
+      "nova": {
+        "every": 3,
+        "damage": 20,
+        "radius": 165,
+        "burst_ticks": 22
+      }
+    },
+    "iron_guard": {
+      "id": "iron_guard",
+      "boss_id": "matriarch",
+      "name": "Iron Guard",
+      "color": "d7c090",
+      "icon": "WARD",
+      "summary": "-18% incoming damage and +20% counter damage.",
+      "damage_taken_mult": 0.82,
+      "counter_mult": 1.2
+    },
+    "siphon_fang": {
+      "id": "siphon_fang",
+      "boss_id": "leviathan",
+      "name": "Siphon Fang",
+      "color": "58f2b5",
+      "icon": "SIPHON",
+      "summary": "Counter and execution hits restore 8 HP.",
+      "siphon": {
+        "heal_amount": 8,
+        "burst_ticks": 18,
+        "radius": 68
+      }
+    },
+    "phoenix_dash": {
+      "id": "phoenix_dash",
+      "boss_id": "cinderwing",
+      "name": "Phoenix Dash",
+      "color": "ff5338",
+      "icon": "DASH",
+      "summary": "Dodging leaves behind a scorching burst.",
+      "dash": {
+        "damage": 18,
+        "radius": 125,
+        "burst_ticks": 20
+      }
+    },
+    "venom_edge": {
+      "id": "venom_edge",
+      "boss_id": "blight_stalker",
+      "name": "Venom Edge",
+      "color": "a8ff4f",
+      "icon": "VENOM",
+      "aura": "venom",
+      "summary": "Hits stack poison damage over time up to 4 stacks.",
+      "venom": {
+        "damage": 4,
+        "max_stacks": 4,
+        "interval": 30,
+        "duration": 150
+      }
+    },
+    "thunder_cleave": {
+      "id": "thunder_cleave",
+      "boss_id": "skybreaker_titan",
+      "name": "Thunder Cleave",
+      "color": "8cbfff",
+      "icon": "STORM",
+      "summary": "Charged attacks call down a bolt of lightning.",
+      "cleave": {
+        "damage": 30,
+        "radius": 115,
+        "burst_ticks": 20
+      }
+    },
+    "solar_wrath": {
+      "id": "solar_wrath",
+      "boss_id": "sun_eater",
+      "name": "Solar Wrath",
+      "color": "ffd95e",
+      "icon": "SOLAR",
+      "aura": "solar",
+      "summary": "+30% damage multiplier and blazing golden weapon aura.",
+      "damage_mult": 1.3
+    }
+  }
+}

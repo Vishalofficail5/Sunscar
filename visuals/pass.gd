@@ -106,19 +106,27 @@ func ground(c) -> void:
 		c.draw_line(b,b+Vector2(0,22),Color("e9ffffaf"),4)
 		c.draw_circle(fall+Vector2(i*11-49,sin(c.air.t*6+i)*6),11,Color("dfffffbf"))
 	label(c,fall+Vector2(0,-181),"SPENT" if h.wet else "WATERFALL")
-	for base in [shrine,gate]:
-		var large: bool = base == gate
-		var w := 103 if large else 49
-		var y := 201 if large else 96
-		for signum in [-1,1]:
-			var foot: Vector2 = base+Vector2(signum*w,0)
-			c.draw_line(foot,foot-Vector2(0,y),STONE,21)
-			c.draw_line(foot,foot-Vector2(0,y),glow,3)
-		var roof: Vector2 = base-Vector2(0,y)
-		c.draw_line(roof-Vector2(w+26,0),roof+Vector2(w+26,0),STONE,22)
-		c.draw_line(roof-Vector2(w+26,6),roof+Vector2(w+26,-6),glow,4)
-		label(c,roof-Vector2(0,22),"BOSS GATE" if large else ("SAVED" if h.saved else "SHRINE"))
-	c.draw_circle(shrine-Vector2(0,44),20,Color("60ffd0") if h.saved else LIGHT)
+	var shrine_tex: Texture2D = c.art.get("shrine")
+	if shrine_tex:
+		var sw := 148.0
+		var sh := sw*shrine_tex.get_height()/shrine_tex.get_width()
+		var aura := Color("60ffd055") if h.saved else Color("ffbd5948")
+		c.draw_set_transform(shrine,0,Vector2(1,0.52))
+		c.draw_circle(Vector2.ZERO,66,aura)
+		c.draw_arc(Vector2.ZERO,56+sin(c.air.t*3.5)*4,0,TAU,36,Color("60ffd0") if h.saved else LIGHT,2.5,true)
+		c.draw_set_transform(Vector2.ZERO)
+		c.draw_texture_rect(shrine_tex,Rect2(shrine.x-sw*0.5,shrine.y-sh*0.92,sw,sh),false,Color("b9fff0") if h.saved else Color.WHITE)
+		label(c,shrine-Vector2(0,sh+6),"SAVED · HP FULL" if h.saved else "SHRINE · HEAL")
+	var gate_tex: Texture2D = c.art.get("boss_gate")
+	if gate_tex:
+		var gw := 288.0
+		var gh := gw*gate_tex.get_height()/gate_tex.get_width()
+		c.draw_set_transform(gate,0,Vector2(1,0.48))
+		c.draw_circle(Vector2.ZERO,130,Color("ff8b3840"))
+		c.draw_arc(Vector2.ZERO,118+sin(c.air.t*3.0)*5,0,TAU,42,Color("ffbd59"),3,true)
+		c.draw_set_transform(Vector2.ZERO)
+		c.draw_texture_rect(gate_tex,Rect2(gate.x-gw*0.5,gate.y-gh*0.94,gw,gh),false)
+		label(c,gate-Vector2(0,gh+4),"BOSS GATE")
 
 func decor(c,a: Vector2,side: int,n: int) -> void:
 	var size := 80.0+n*4

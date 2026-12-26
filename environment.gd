@@ -9,6 +9,7 @@ var signs := true
 var debug_enabled := false
 const DebugOverlay = preload("res://visuals/debug_overlay.gd")
 const AllyView = preload("res://visuals/ally.gd")
+const BoonsView = preload("res://visuals/boons.gd")
 var signals := preload("res://visuals/signals.gd").new()
 var intro := 0
 var ghost := Vector2.ZERO
@@ -158,6 +159,8 @@ func _draw() -> void:
 		if not h.data.get("dojo",false):
 			shadow(rival.row,rival.col,screen(h.enemy.pos),rival.flip,h.enemy.cfg.size)
 	fx.draw_ground(self)
+	if h.boons:
+		BoonsView.draw_world_fx(self,h.boons)
 	if h.ally:
 		AllyView.draw_shadow(self,h.ally)
 	if not h.result and not h.ecology:
@@ -383,11 +386,15 @@ func hunter() -> void:
 		air.haze(self,hero.tip,Vector2(39,39),Color("ffe595b8"))
 	if h.kit.ability.kind != "pin":
 		gear.armed(self,hero,foot)
+		if h.boons:
+			BoonsView.draw_weapon_aura(self,hero,h.boons)
 		return
 	weapon.place(hero.grip,hero.tip,178)
 	weapon.behind(self,hero.tint)
 	body(hero,foot,cfg.cast.hunter_size)
 	weapon.front(self,hero.tint)
+	if h.boons:
+		BoonsView.draw_weapon_aura(self,hero,h.boons)
 	weapon.fingers(self,hero.grip,hero.row,hero.col,cfg.cast.grips[hero.row][hero.col],
 		cfg.cast.hunter_size,hero.lean,hero.flip,hero.tint)
 	if hero.row == 1 and hero.col == 0 and h.action == "idle":

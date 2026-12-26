@@ -6,7 +6,9 @@ var on_path := false
 var checkpoint := false
 var stock := 0
 var life := 0
+var boons: Array = []
 var save_path := ""
+const Boons = preload("res://simulation/boons.gd")
 
 func bind_save(path: String) -> void:
 	save_path = path
@@ -24,6 +26,8 @@ func load_state() -> void:
 	checkpoint = bool(parsed.get("checkpoint",false)) and on_path
 	stock = clampi(int(parsed.get("stock",0)),0,int(cfg.heal.capacity))
 	life = maxi(0,int(parsed.get("life",0)))
+	var saved_boons = parsed.get("boons",[])
+	boons = saved_boons.duplicate() if saved_boons is Array else []
 
 func save_state() -> void:
 	if save_path.is_empty():
@@ -36,7 +40,7 @@ func save_state() -> void:
 	var file := FileAccess.open(tmp,FileAccess.WRITE)
 	if not file:
 		return
-	file.store_string(JSON.stringify({"version":1,"index":index,"on_path":on_path,"checkpoint":checkpoint,"stock":stock,"life":life}))
+	file.store_string(JSON.stringify({"version":2,"index":index,"on_path":on_path,"checkpoint":checkpoint,"stock":stock,"life":life,"boons":boons}))
 	file.close()
 	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp),ProjectSettings.globalize_path(save_path))
 
@@ -50,6 +54,13 @@ func finish(h) -> void:
 	stock = h.materials
 	life = h.hp
 	if not on_path:
+		var cleared_boss: String = cfg.bosses[index]
+		var reg := Boons.new()
+		reg.import_ids(boons)
+		var earned := reg.unlock_for_boss(cleared_boss)
+		if not earned.is_empty():
+			boons = reg.export_ids()
+			h.kit.show("NEW POWER: "+str(earned.name).to_upper())
 		stock = int(cfg.heal.get("boss_refill",cfg.heal.capacity))
 		index += 1
 		checkpoint = false
@@ -58,6 +69,7 @@ func finish(h) -> void:
 
 func prepare(room: Dictionary, roster: Array) -> void:
 	room.heal = cfg.heal
+	room.boons = boons.duplicate()
 	room.arena = room.arena.duplicate()
 	if on_path:
 		var p: Dictionary = cfg.path.duplicate()
@@ -86,13 +98,20 @@ func prepare(room: Dictionary, roster: Array) -> void:
 			room.enemy = entry.duplicate(true)
 			break
 	var boss: Dictionary = room.enemy
-	var scale: Dictionary = cfg.get("difficulty_overrides",{}).get(id,cfg.hard)
+	var base: Dictionary = cfg.get("difficulty_overrides",{}).get(id,cfg.hard)
+	var scale := base.duplicate()
+	if not cfg.get("difficulty_overrides",{}).has(id) and cfg.has("tier_scale"):
+		var tier: Dictionary = cfg.tier_scale
+		var step := maxi(0,index-1)
+		for key in ["health","poise","damage","speed","rest"]:
+			if tier.has(key) and scale.has(key):
+				scale[key] = maxf(0.35,float(scale[key])+float(tier[key])*step)
 	for key in ["health","poise","speed"]:
 		boss[key] = roundi(boss[key]*scale[key])
 	for move in boss.attacks.values():
 		for key in ["damage","rest"]:
 			if move.has(key):
-				move[key] = roundi(move[key]*scale[key])
+				move[key] = maxi(1,roundi(move[key]*scale[key]))
 
 static func middle(p: Dictionary, x: float) -> float:
 	return sample(p.curve,x/p.segment)
@@ -140,5 +159,6 @@ static func visit(h) -> bool:
 		h.kit.show("Waterfall used")
 	if not h.saved and h.pos.distance_to(position(p,p.shrine)) <= p.touch:
 		h.saved = true
-		h.kit.show("Checkpoint saved")
+		h.restore(float(p.get("shrine_restore",1.0)))
+		h.kit.show("Shrine saved · HP full")
 	return h.pos.distance_to(position(p,p.gate)) <= p.exit_radius

@@ -71,7 +71,7 @@ func run() -> void:
 		root.get_texture().get_image().save_png("res://qa/pass.png")
 	h.pos = h.Stages.position(p,p.shrine)
 	h.step({})
-	assert(h.saved)
+	assert(h.saved and h.hp == 100)
 	g.render()
 	await process_frame
 	await process_frame
@@ -81,6 +81,7 @@ func run() -> void:
 	h.step({})
 	g.next_hunt()
 	assert(g.hunt.enemy.cfg.id == "bone_bellower" and g.hunt.materials == 2)
+	assert(g.hunt.enemy.cfg.health > 1800 and g.hunt.boons != null and g.hunt.boons.has("flame_edge"))
 	g.hunt.hp = 0
 	g.hunt.step({})
 	g.next_hunt()

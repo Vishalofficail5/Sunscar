@@ -169,6 +169,8 @@ func update_hunt(h: Hunt, started: bool, enemy_foot: Vector2, player_foot: Vecto
 		if p.mud:
 			tags.append("Root")
 		build_state.text = "  /  ".join(tags)
+	elif h.boons and not h.boons.unlocked.is_empty():
+		build_state.text = h.boons.badge_text()
 	if theirs.title != h.enemy.cfg.name or theirs.maximum != h.enemy.cfg.health:
 		theirs.title = h.enemy.cfg.name
 		theirs.maximum = int(h.enemy.cfg.health)

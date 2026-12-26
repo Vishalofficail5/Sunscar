@@ -1,6 +1,7 @@
 {
   "bosses":["dusk_talon","bone_bellower","brineback","kilnfang","matriarch","leviathan","cinderwing","blight_stalker","skybreaker_titan","sun_eater","void_regent"],
-  "hard":{"health":1.42,"speed":1.2,"poise":1.45,"damage":1.32,"rest":0.68},
+  "hard":{"health":2.35,"speed":1.32,"poise":2.2,"damage":1.65,"rest":0.52},
+  "tier_scale":{"health":0.22,"poise":0.16,"damage":0.08,"speed":0.025,"rest":-0.025},
   "difficulty_overrides":{
     "dusk_talon":{"health":1.0,"speed":1.0,"poise":1.0,"damage":0.9,"rest":1.1}
   },
@@ -33,7 +34,7 @@
   "path":{
     "start":[180,0],"end":4400,"segment":550,
     "falls":[2200,-160],"water_radius":83,"restore":0.5,
-    "shrine":[3860,0],"touch":95,"gate":[4330,0],"exit_radius":110,
+    "shrine":[3860,0],"touch":95,"shrine_restore":1.0,"gate":[4330,0],"exit_radius":110,
     "camera":[690,475],"zoom":1.12,
     "spawns":[[710,-90],[1360,100],[1920,0],[2830,-95],[3370,85]],
     "patrol":105,"pace":75,"detect":460,
