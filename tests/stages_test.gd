@@ -11,11 +11,11 @@ func run() -> void:
 	g.home()
 	g.reset()
 	assert(g.hunt.enemy.cfg.id == "dusk_talon")
-	assert(g.hunt.enemy.cfg.health < 1400 and g.hunt.aim.x > 0.5)
+	assert(g.hunt.enemy.cfg.health < 1400 and g.hunt.aim.x > 0.5 and g.hunt.materials == 2)
 	g.hunt.hp = 0
 	g.hunt.step({})
 	g.next_hunt()
-	assert(g.hunt.hp == 100)
+	assert(g.hunt.hp == 100 and g.hunt.materials == 2)
 	g.hunt.materials = 0
 	g.hunt.enemy.hp = 0
 	g.hunt.step({})
@@ -80,7 +80,7 @@ func run() -> void:
 	h.pos = h.Stages.position(p,p.gate)
 	h.step({})
 	g.next_hunt()
-	assert(g.hunt.enemy.cfg.id == "bone_bellower" and g.hunt.materials == 1)
+	assert(g.hunt.enemy.cfg.id == "bone_bellower" and g.hunt.materials == 2)
 	g.hunt.hp = 0
 	g.hunt.step({})
 	g.next_hunt()

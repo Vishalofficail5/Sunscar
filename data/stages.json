@@ -4,7 +4,7 @@
   "difficulty_overrides":{
     "dusk_talon":{"health":1.0,"speed":1.0,"poise":1.0,"damage":0.9,"rest":1.1}
   },
-  "heal":{"key":"H","capacity":3,"drop":1,"boss_refill":3,"fraction":0.35,"ticks":48},
+  "heal":{"key":"H","capacity":3,"drop":1,"boss_min":2,"boss_refill":3,"fraction":0.35,"ticks":48},
   "ally":{"name":"Harewarden","atlas":"hare_warden","offset":[-135,90],"size":168,"speed":250,"attack_range":190,"leash_range":360,"windup_ticks":24,"slash_ticks":16,"recover_ticks":44,"stagger_ticks":18,"damage":26,"poise_damage":18},
   "passes":{
     "bone_bellower":{"name":"Rib Narrows","art":"ribfall","theme":"ribs","colors":["fff0ca","442336","d67a45","ffe0a2"],"curve":[0,-90,-245,-160,30,180,90,-65,-130],"widths":[275,230,162,212,292,230,174,246,284]},

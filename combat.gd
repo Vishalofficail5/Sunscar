@@ -330,7 +330,7 @@ func new_hunt(room := {}) -> void:
 		hunt.hp = chart.route.hp
 	if selected.has("heal"):
 		hunt.saved = stages.checkpoint
-		hunt.materials = stages.stock
+		hunt.materials = stages.stock if stages.on_path else maxi(stages.stock,int(stages.cfg.heal.get("boss_min",0)))
 		if stages.life:
 			hunt.hp = stages.life
 	if not menu and practice<0:
